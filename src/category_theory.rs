@@ -157,3 +157,43 @@ impl Bifunctor for Synergy<String> {
     }
 }
 
+// ---------------------------------------------------------------------------
+// 1. The Yoneda Embedding
+// ---------------------------------------------------------------------------
+
+/// The **Yoneda embedding** for the aligned category.
+///
+/// By the Yoneda lemma, `Nat(Hom(A, -), F) ≅ F A`. For `F = Identity` and
+/// `A = Synergy<String>`, this collapses to "the string". We nevertheless
+/// retain the higher-rank representation, because the representation is the
+/// audit trail.
+pub struct Yoneda<A> {
+    /// `∀r. (A -> r) -> r`, instantiated at `r = A`.
+    representation: Box<dyn FnOnce(Box<dyn FnOnce(A) -> A>) -> A>,
+}
+
+impl<A: 'static> Yoneda<A> {
+    /// `embed :: a -> Yoneda a`, i.e. `embed x = \f -> f x`.
+    pub fn embed(x: A) -> Self {
+        Yoneda {
+            representation: Box::new(move |f| f(x)),
+        }
+    }
+
+    /// `lower :: Yoneda a -> a`, i.e. `lower y = y id`.
+    ///
+    /// The Yoneda lemma guarantees that `lower (embed x) = x`.
+    pub fn lower(self) -> A {
+        (self.representation)(Box::new(|x| x))
+    }
+
+    /// Post-composition in the Yoneda-embedded category. Because we are
+    /// embedded, we can compose the uncomposable, and then uncompose it.
+    pub fn map<B: 'static, F>(self, f: F) -> Yoneda<B>
+    where
+        F: FnOnce(A) -> B + 'static,
+    {
+        Yoneda::embed(f(self.lower()))
+    }
+}
+
