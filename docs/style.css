@@ -889,6 +889,20 @@ h1 em {
   background: var(--red);
 }
 
+.result[data-state="pending"] {
+  border-color: #e6cf9c;
+  background: #fdf8ec;
+  color: #7a5a10;
+}
+
+.result[data-state="pending"] .flag {
+  background: #c98a12;
+}
+
+.result[data-state="pending"] .verdict {
+  color: #7a5207;
+}
+
 .result code {
   color: var(--navy);
   font-size: 0.94em;
@@ -1012,6 +1026,15 @@ h1 em {
 .findings .f-fix {
   color: var(--green);
   font-weight: 600;
+}
+
+.findings.is-provisional {
+  opacity: 0.55;
+}
+
+.findings.is-provisional li {
+  border-color: #e6cf9c;
+  background: #fdf8ec;
 }
 
 /* -------------------------------------------------------------------------

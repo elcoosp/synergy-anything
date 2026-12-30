@@ -176,8 +176,67 @@
   const gateFindings = $("#gateFindings");
   const gateChips = $$(".chip[data-case]");
 
+  // The audit is instant. The stakeholder sign-off is not. Every verdict is held
+  // for the 55-second Naming Committee queue, compressed tenfold for the web.
+  const WAIT_SECONDS = 55;
+  const TIME_COMPRESSION = 10;
+  let gateIntervals = [];
+
+  function clearGateTimers() {
+    gateIntervals.forEach((id) => clearInterval(id));
+    gateIntervals = [];
+  }
+
+  function paintFindings(findings, provisional) {
+    if (!gateFindings) return;
+    gateFindings.classList.toggle("is-provisional", Boolean(provisional));
+    gateFindings.innerHTML = findings
+      .map(
+        (f) =>
+          '<li><span class="f-loc">line ' +
+          f.line +
+          ", column " +
+          f.column +
+          '</span><span class="f-term">' +
+          escapeHtml(f.term) +
+          '</span><span class="f-arrow">\u2192</span><span class="f-fix">' +
+          escapeHtml(f.replacement) +
+          "</span></li>"
+      )
+      .join("");
+  }
+
+  function completeGate(source, findings) {
+    clearGateTimers();
+
+    if (findings.length === 0) {
+      gateResult.dataset.state = "pass";
+      gateFlag.textContent = "\u2713";
+      gateText.innerHTML =
+        '<span class="verdict">gate: pass</span> \u00b7 0 hematological tokens \u00b7 ' +
+        source.length +
+        " bytes unchanged \u00b7 signed off by the Naming Committee";
+      gateMeta.textContent = "0 findings \u00b7 signed off";
+    } else {
+      gateResult.dataset.state = "block";
+      gateFlag.textContent = "!";
+      gateText.innerHTML =
+        '<span class="verdict">gate: blocked</span> \u00b7 ' +
+        findings.length +
+        " unsanctioned token" +
+        (findings.length === 1 ? "" : "s") +
+        " detected \u00b7 convene the Naming Committee";
+      gateMeta.textContent =
+        findings.length + " finding" + (findings.length === 1 ? "" : "s") + " \u00b7 blocked";
+    }
+
+    paintFindings(findings, false);
+  }
+
   function renderGate() {
     if (!gateInput || !gateResult) return;
+
+    clearGateTimers();
 
     const source = gateInput.value;
     const findings = auditHematology(source);
@@ -186,48 +245,30 @@
       chip.setAttribute("aria-selected", String(SAMPLE_CASES[chip.dataset.case] === source));
     });
 
-    if (findings.length === 0) {
-      gateResult.dataset.state = "pass";
-      gateFlag.textContent = "\u2713";
-      gateText.innerHTML =
-        '<span class="verdict">gate: pass</span> \u00b7 0 hematological tokens \u00b7 ' +
-        source.length +
-        " bytes unchanged";
-      if (gateFindings) gateFindings.innerHTML = "";
-      if (gateMeta) gateMeta.textContent = "0 findings \u00b7 aligned";
-      return;
-    }
-
-    gateResult.dataset.state = "block";
-    gateFlag.textContent = "!";
+    // The gate does not answer. The gate queues.
+    gateResult.dataset.state = "pending";
+    gateFlag.textContent = "\u2026";
     gateText.innerHTML =
-      '<span class="verdict">gate: blocked</span> \u00b7 ' +
-      findings.length +
-      " unsanctioned token" +
-      (findings.length === 1 ? "" : "s") +
-      " detected \u00b7 convene the Naming Committee";
+      '<span class="verdict">gate: pending</span> \u00b7 audit complete \u00b7 verdict sealed until stakeholder sign-off';
+    paintFindings(findings, true);
 
-    if (gateFindings) {
-      gateFindings.innerHTML = findings
-        .map(
-          (f) =>
-            '<li><span class="f-loc">line ' +
-            f.line +
-            ", column " +
-            f.column +
-            '</span><span class="f-term">' +
-            escapeHtml(f.term) +
-            '</span><span class="f-arrow">\u2192</span><span class="f-fix">' +
-            escapeHtml(f.replacement) +
-            "</span></li>"
-        )
-        .join("");
-    }
-
-    if (gateMeta) {
+    let remaining = WAIT_SECONDS;
+    const tick = () => {
+      if (remaining <= 0) {
+        completeGate(source, findings);
+        return;
+      }
       gateMeta.textContent =
-        findings.length + " finding" + (findings.length === 1 ? "" : "s") + " \u00b7 blocked";
-    }
+        "queued \u00b7 " +
+        remaining +
+        "s remaining \u00b7 " +
+        TIME_COMPRESSION +
+        "\u00d7 time compression";
+      remaining -= 1;
+    };
+
+    tick();
+    gateIntervals.push(setInterval(tick, 1000 / TIME_COMPRESSION));
   }
 
   if (gateInput) {
