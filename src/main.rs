@@ -353,6 +353,41 @@ fn report_hematology(findings: &[HematologyFinding]) {
 }
 
 // ---------------------------------------------------------------------------
+// The 55-Second Hold Queue
+// ---------------------------------------------------------------------------
+
+fn hold_the_line() {
+    let seconds: u64 = env::var("SYNERGY_HOLD_SECONDS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(55);
+
+    println!("  Ticket #6,041. Please continue to hold ({} seconds). Convening stakeholders...", seconds);
+    println!();
+
+    let frames = ['|', '/', '-', '\\'];
+    let started = std::time::Instant::now();
+    let mut remaining = seconds;
+
+    while remaining > 0 {
+        let elapsed = started.elapsed().as_secs_f64();
+        let frame = frames[(elapsed * 8.0) as usize % frames.len()];
+        print!(
+            "\r  [{}] Please continue to hold: {:>2}s remaining.  Now serving ticket #{}.",
+            frame,
+            remaining,
+            if seconds > remaining { seconds - remaining + 1 } else { 0 }
+        );
+        let _ = io::stdout().flush();
+        thread::sleep(Duration::from_secs(1));
+        remaining -= 1;
+    }
+
+    println!("\r  [*] Stakeholders convened.                                                   ");
+    println!();
+}
+
+// ---------------------------------------------------------------------------
 // The Pipeline
 // ---------------------------------------------------------------------------
 
