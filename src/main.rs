@@ -126,3 +126,13 @@ fn naming_committee_violation() -> ! {
     process::exit(1);
 }
 
+// ---------------------------------------------------------------------------
+// The Pipeline
+// ---------------------------------------------------------------------------
+
+fn print_pipeline_stages() {
+    for (idx, stage) in PIPELINE_STAGES.iter().enumerate() {
+        println!("      [{}/7] {} ... ALIGNED", idx + 1, stage);
+    }
+}
+
