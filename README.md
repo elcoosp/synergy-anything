@@ -96,7 +96,7 @@ The aligned payload is written to `examples/legacy.synergy`.
 ### `--zero-hematology`
 
 The linter scans every token in the input file — code and comments alike —
-against the Naming Committee lexicon: **68 ratified terms**, each with an
+against the Naming Committee lexicon: **69 ratified terms**, each with an
 HR-safe replacement. A sample:
 
 | Unaligned | HR-safe |

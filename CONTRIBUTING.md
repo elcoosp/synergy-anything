@@ -38,7 +38,7 @@ The Dry-Run consists of the following steps:
 
 ## 2. Terminology Policy
 
-The Naming Committee lexicon — **68 terms**, ratified in full — is **banned** in
+The Naming Committee lexicon — **69 terms**, ratified in full — is **banned** in
 code, comments, documentation, commit messages, branch names, pull request
 titles, and pull request descriptions:
 

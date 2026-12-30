@@ -172,6 +172,7 @@
     ["crimson", "brand blue"],
     ["scarlet", "brand blue"],
     ["gore", "governance"],
+    ["sanguine", "aligned"],
   ];
 
   // The whole lexicon, rendered once, so the counter and the list cannot drift

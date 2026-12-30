@@ -116,6 +116,7 @@ const HEMATOLOGY_MAP: &[(&str, &str)] = &[
     ("crimson", "brand blue"),
     ("scarlet", "brand blue"),
     ("gore", "governance"),
+    ("sanguine", "aligned"),
 ];
 
 // ---------------------------------------------------------------------------
