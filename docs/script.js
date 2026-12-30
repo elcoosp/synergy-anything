@@ -75,12 +75,16 @@
 
   const pillNote = $("#pillNote");
 
-  $$(".pill.off").forEach((pill) => {
+  $$(".pill.off, .pill.pending").forEach((pill) => {
     const show = () => {
       if (pillNote) pillNote.textContent = pill.dataset.declined || "";
     };
     pill.addEventListener("mouseenter", show);
     pill.addEventListener("click", show);
+    pill.addEventListener("focus", show);
+    if (!pill.hasAttribute("title")) {
+      pill.setAttribute("title", pill.dataset.declined || "");
+    }
   });
 
   const langs = $(".langs");
