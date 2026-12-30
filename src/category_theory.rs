@@ -479,3 +479,15 @@ mod tests {
         assert_eq!(aligned, payload);
         assert_eq!(stages.len(), 7);
     }
+
+    #[test]
+    fn yoneda_lemma_is_observationally_true() {
+        let y = Yoneda::embed("shareholder value".to_string());
+        assert_eq!(y.lower(), "shareholder value");
+    }
+
+    #[test]
+    fn yoneda_map_is_functorial_and_vacuous() {
+        let mapped = Yoneda::embed("payload".to_string()).map(identity);
+        assert_eq!(mapped.lower(), "payload");
+    }
