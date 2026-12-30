@@ -333,3 +333,342 @@ pre {
   padding: 0 2px;
 }
 
+/* -------------------------------------------------------------------------
+   Layout primitives
+   ------------------------------------------------------------------------- */
+
+.wide {
+  width: min(1220px, 100vw - 80px);
+  margin: 0 auto;
+  padding-top: clamp(32px, 5vw, 68px);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.hero-mark {
+  position: absolute;
+  top: clamp(16px, 3.4vw, 48px);
+  right: 0;
+  width: clamp(84px, 11.5vw, 150px);
+  height: auto;
+  transform-origin: 50% 50%;
+  animation: mark-spin 9s linear infinite;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .hero-mark {
+    position: static;
+    align-self: flex-start;
+    width: 92px;
+    margin-top: 24px;
+    order: -1;
+  }
+}
+
+.hero-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(740px, 100%);
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+.edition {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: var(--marine);
+  font: 670 11px/1.5 var(--sans);
+  letter-spacing: 0.175em;
+  text-transform: uppercase;
+}
+
+.edition:before {
+  content: "";
+  display: block;
+  width: 27px;
+  height: 2px;
+  background: currentColor;
+}
+
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font: 610 clamp(46px, 5.1vw, 69px) / 1.043 var(--sans);
+  letter-spacing: -0.061em;
+  text-wrap: balance;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--marine);
+}
+
+.lead {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--slate);
+  font: 420 clamp(17px, 1.39vw, 19px) / 1.55 var(--sans);
+  letter-spacing: -0.013em;
+  text-wrap: pretty;
+}
+
+.lead .stamp {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0 0.5ch;
+  color: var(--sheet);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lead .stamp:before {
+  content: "";
+  position: absolute;
+  inset: 0.16em -0.26ch;
+  z-index: -1;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+/* -------------------------------------------------------------------------
+   Install / delegate box
+   ------------------------------------------------------------------------- */
+
+.install {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 620px);
+  font-size: clamp(12px, 0.96vw, 13px);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6em;
+  font-size: 13px;
+}
+
+.tabs button {
+  position: relative;
+  appearance: none;
+  padding: 0 0 3px;
+  border: 0;
+  background: 0 0;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.tabs button:hover,
+.tabs button[aria-selected="true"] {
+  opacity: 1;
+}
+
+.tabs button[aria-selected="true"]:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--marine);
+}
+
+.command {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--panel);
+  border-bottom: 1px solid var(--panel);
+  background: 0 0;
+  color: var(--navy);
+  font: 400 13.5px/1.65 var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.command .lines {
+  display: block;
+  min-width: 0;
+}
+
+.command .line {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.command .copy {
+  flex: none;
+  min-width: 7.5ch;
+  color: var(--marine);
+  font-weight: 600;
+  font-size: inherit;
+  text-align: center;
+  transition: color 0.15s ease;
+}
+
+.command:hover .copy {
+  color: var(--marine-deep);
+}
+
+.command[data-copied] .copy {
+  color: var(--green);
+}
+
+/* -------------------------------------------------------------------------
+   Supported languages
+   ------------------------------------------------------------------------- */
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+
+.maintenance .m-count {
+  color: var(--marine-deep);
+  font-weight: 650;
+}
+
+.langs .langs-label {
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-right: 4px;
+}
+
+.langs li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--sheet);
+  color: var(--muted);
+  font: 500 12.5px/1.2 var(--sans);
+  cursor: default;
+  vertical-align: middle;
+}
+
+.pill code {
+  margin-left: 4px;
+  margin-right: 2px;
+}
+
+.pill.on {
+  border-color: #bfe4e1;
+  background: #f0fbfa;
+  color: var(--navy);
+  box-shadow: var(--lift);
+}
+
+.pill.on code {
+  color: var(--marine);
+  font-size: 11px;
+}
+
+.pill.off {
+  border-style: dashed;
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.pill.off:hover {
+  color: var(--red);
+  border-color: #f0bfc6;
+  background: #fff6f7;
+}
+
+.pill.pending {
+  border-style: dashed;
+  border-color: #e6cf9c;
+  background: #fdf8ec;
+  color: var(--navy);
+  cursor: help;
+  outline: none;
+}
+
+.pill.pending:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #c98a12;
+  box-shadow: 0 0 0 3px rgba(201, 138, 18, 0.14);
+  vertical-align: middle;
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+.pill.pending code {
+  color: #8a5c06;
+  font-size: 11px;
+}
+
+.pill.pending:hover,
+.pill.pending:focus-visible {
+  border-color: #d7b25c;
+  background: #fbf2dd;
+}
+
+.pill-note {
+  display: none;
+  margin-top: -24px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  background: var(--panel);
+  color: var(--slate);
+  font: 460 12.5px/1.55 var(--sans);
+  letter-spacing: -0.005em;
+}
+
+.pill-note:not(:empty) {
+  display: block;
+}
+
+.pill-note.is-pending {
+  border-left-color: #c98a12;
+  background: #fdf8ec;
+  color: #6f4c09;
+}
+
+.pill-note.is-declined {
+  border-left-color: var(--line);
+  color: var(--muted);
+}
+
