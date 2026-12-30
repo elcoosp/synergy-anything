@@ -331,6 +331,21 @@ fn run(cfg: Config) {
 
     let bytes_in = source.len();
 
+    if cfg.zero_hematology {
+        let findings = audit_hematology(&source);
+        if findings.is_empty() {
+            println!("  ZERO HEMATOLOGY AUDIT — PASS. 0 hematological tokens detected.");
+            println!("  The payload is HR-safe. The payload is also the payload.");
+            println!();
+        } else {
+            report_hematology(&findings);
+            panic!(
+                "CRITICAL GOVERNANCE VIOLATION: Unsanctioned Hematology Detected in `{}`. Please convene the Naming Committee.",
+                input.display()
+            );
+        }
+    }
+
     println!("  ── ENTERPRISE ALIGNMENT & NORTH STAR PIPELINE ────────────────────────");
     println!("  Subject:   {}", input.display());
     println!("  Payload:   {} bytes", bytes_in);
