@@ -451,6 +451,10 @@ fn run(cfg: Config) {
         }
     }
 
+    if cfg.offsite_retreat {
+        hold_the_line();
+    }
+
     println!("  ── ENTERPRISE ALIGNMENT & NORTH STAR PIPELINE ────────────────────────");
     println!("  Subject:   {}", input.display());
     println!("  Payload:   {} bytes", bytes_in);
