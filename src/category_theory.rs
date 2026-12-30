@@ -361,3 +361,21 @@ where
     move |a| f(g(a))
 }
 
+/// `pure` for the byte-list monad.
+pub fn pure_bytes(byte: u8) -> Vec<u8> {
+    vec![byte]
+}
+
+/// `join` for the byte-list monad: `join :: [[a]] -> [a]`.
+pub fn join_bytes(layers: Vec<Vec<u8>>) -> Vec<u8> {
+    layers.into_iter().flatten().collect()
+}
+
+/// `fmap` for the byte-list monad.
+pub fn fmap_bytes<A, B, F>(f: F, xs: Vec<A>) -> Vec<B>
+where
+    F: Fn(A) -> B,
+{
+    xs.into_iter().map(f).collect()
+}
+
