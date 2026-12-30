@@ -413,3 +413,50 @@ pub const PIPELINE_STAGES: [&str; 7] = [
 /// performed.
 ///
 /// The aligned payload is the payload.
+pub fn align(source: String) -> (String, Vec<&'static str>) {
+    // Stage 1: Yoneda Embedding & Lowering.
+    // `lower . embed = id` by the Yoneda lemma.
+    let aligned: String = Yoneda::embed(source).lower();
+
+    // Stage 2: Free Monad Reification & Interpretation.
+    // Convenes the program's stakeholders, then ignores them.
+    let aligned: String = interpret(FreeGovernance::pure(aligned).convene(9).convene(12));
+
+    // Stage 3: Hylomorphic Normalisation.
+    // Unfold, then fold. The fold undoes the unfold, and the unfold was
+    // undoing nothing, so the net effect is, again, nothing.
+    let aligned: String = hylomorphism(Synergy::pure(aligned)).into_inner();
+
+    // Stage 4: Kleisli Contravariance Sweep.
+    // `identity >=> identity = identity`.
+    let arrow = KleisliArrow::identity().and_then(KleisliArrow::identity());
+    let aligned: String = arrow.run(Synergy::pure(aligned)).into_inner();
+
+    // Stage 5: Bifunctorial Symmetry Realignment.
+    // Projects the payload along both axes and reconciles the projections.
+    let aligned: String = Synergy::pure(aligned)
+        .bimap(|x: &str| x.to_string(), |x: &str| x.to_string())
+        .into_inner();
+
+    // Stage 6: Comonadic Extract / Duplicate Audit.
+    // `extract . duplicate = id` by the comonad laws.
+    let aligned: String = Synergy::pure(aligned)
+        .extend(identity)
+        .duplicate()
+        .extract();
+
+    // Stage 7: Monad Identity Law Attestation.
+    // `join . fmap pure ≡ id`. Verified at the byte level, because the
+    // auditors do not accept assertions about strings.
+    assert!(
+        assert_identity_law(&aligned),
+        "Monad identity law violated: the input was not the input."
+    );
+
+    (aligned, PIPELINE_STAGES.to_vec())
+}
+
+// ---------------------------------------------------------------------------
+// 7. Attestations
+// ---------------------------------------------------------------------------
+
