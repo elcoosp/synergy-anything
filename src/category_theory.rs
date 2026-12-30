@@ -128,3 +128,32 @@ pub trait Comonad: Endofunctor {
 
 impl<T> Comonad for Synergy<T> {}
 
+/// A **bifunctor**: a functor from a product category. We project the payload
+/// along the compliance axis and along the alignment axis, and then we
+/// reconcile the two projections through a natural transformation known
+/// internally as "they agree".
+pub trait Bifunctor: Sized {
+    fn bimap<F, G>(self, on_compliance: F, on_alignment: G) -> Self
+    where
+        F: FnOnce(&str) -> String,
+        G: FnOnce(&str) -> String;
+}
+
+impl Bifunctor for Synergy<String> {
+    fn bimap<F, G>(self, on_compliance: F, on_alignment: G) -> Self
+    where
+        F: FnOnce(&str) -> String,
+        G: FnOnce(&str) -> String,
+    {
+        let compliance = on_compliance(&self.value);
+        let alignment = on_alignment(&self.value);
+
+        // The two projections must agree. They agree because both are the
+        // identity function, and the identity function is the only function
+        // we have budget for.
+        debug_assert_eq!(compliance, alignment);
+
+        Synergy::pure(compliance)
+    }
+}
+
