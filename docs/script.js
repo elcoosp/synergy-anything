@@ -390,4 +390,92 @@
     });
   });
 
+  /* -----------------------------------------------------------------------
+     4. Widget 2: live `synergy-anything diff` playground
+     ----------------------------------------------------------------------- */
+
+  const SAMPLE = `blood module ledger
+
+fn circulate(artery: ledger, pulse: u32) -> ledger {
+    let mut vein = artery.open(transport::primary);
+    for beat in 0..pulse {
+        let entry = vein.bleed();
+        cadence::heartbeat(entry, beat);
+    }
+    vein.seal()
+}
+`;
+
+  const diffInput = $("#diffInput");
+  const diffOutput = $("#diffOutput");
+  const inBytes = $("#inBytes");
+  const outBytes = $("#outBytes");
+  const runDiff = $("#runDiff");
+  const resetDiff = $("#resetDiff");
+  const diffSteps = $$("#diffSteps li");
+  const diffDelta = $("#diffDelta");
+
+  const PLACEHOLDER = "// Run synergy-anything diff to align this payload.";
+
+  function updateInBytes() {
+    if (!diffInput || !inBytes) return;
+    inBytes.textContent = diffInput.value.length + " bytes";
+  }
+
+  function resetSteps() {
+    diffSteps.forEach((li) => {
+      li.classList.remove("is-active");
+      li.classList.remove("is-done");
+    });
+  }
+
+  async function runTheDiff() {
+    if (!diffInput || !diffOutput) return;
+
+    const source = diffInput.value;
+
+    runDiff.disabled = true;
+    runDiff.textContent = "Aligning\u2026";
+    resetSteps();
+    diffOutput.textContent = "// Pipeline running. Please do not close this tab.";
+    if (outBytes) outBytes.textContent = "aligning\u2026";
+
+    for (let i = 0; i < diffSteps.length; i++) {
+      const step = diffSteps[i];
+      step.classList.add("is-active");
+      await sleep(340 + i * 90);
+      step.classList.remove("is-active");
+      step.classList.add("is-done");
+    }
+
+    // The measured payload is the measured payload.
+    diffOutput.textContent = source;
+    if (outBytes) outBytes.textContent = source.length + " bytes";
+    diffOutput.scrollTop = 0;
+    diffOutput.scrollLeft = 0;
+
+    if (diffDelta) {
+      diffDelta.innerHTML =
+        '<span>delta: <strong>0.00%</strong></span>' +
+        '<span class="ok">100% aligned</span>' +
+        "<span>compose(join, fmap(pure))(ast) \u2261 ast</span>";
+    }
+
+    runDiff.disabled = false;
+    runDiff.textContent = "Run synergy-anything diff";
+  }
+
+  if (diffInput) diffInput.addEventListener("input", updateInBytes);
+  if (runDiff) runDiff.addEventListener("click", runTheDiff);
+  if (resetDiff) {
+    resetDiff.addEventListener("click", () => {
+      diffInput.value = SAMPLE;
+      diffOutput.textContent = PLACEHOLDER;
+      if (outBytes) outBytes.textContent = "awaiting governance";
+      resetSteps();
+      updateInBytes();
+    });
+  }
+  updateInBytes();
+
 })();
