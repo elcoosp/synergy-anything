@@ -129,16 +129,25 @@ pre {
 }
 
 .lockup-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 30px;
   height: 30px;
-  border-radius: 7px;
-  background: var(--navy);
-  color: var(--sheet);
-  font: 700 15px/1 var(--sans);
-  letter-spacing: -0.04em;
+  border-radius: 50%;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  animation: mark-spin 12s linear infinite;
+  transition: animation-duration 0.2s ease;
+}
+
+.lockup:hover .lockup-mark,
+.lockup:focus-visible .lockup-mark {
+  animation-duration: 40s;
+}
+
+@keyframes mark-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .lockup-name {
