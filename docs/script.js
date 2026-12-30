@@ -88,4 +88,32 @@
       });
   }
 
+  /* -----------------------------------------------------------------------
+     2. Declined languages
+     ----------------------------------------------------------------------- */
+
+  const pillNote = $("#pillNote");
+
+  $$(".pill.off, .pill.pending").forEach((pill) => {
+    const show = () => {
+      if (!pillNote) return;
+      pillNote.textContent = pill.dataset.declined || "";
+      pillNote.className =
+        "pill-note " + (pill.classList.contains("pending") ? "is-pending" : "is-declined");
+    };
+    pill.addEventListener("mouseenter", show);
+    pill.addEventListener("click", show);
+    pill.addEventListener("focus", show);
+  });
+
+  const langs = $(".langs");
+  if (langs) {
+    langs.addEventListener("mouseleave", () => {
+      if (pillNote) {
+        pillNote.textContent = "";
+        pillNote.className = "pill-note";
+      }
+    });
+  }
+
 })();
