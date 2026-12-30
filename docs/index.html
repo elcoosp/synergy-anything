@@ -189,6 +189,68 @@
         </details>
       </div>
     </section>
+
+    <!-- ===================================================================
+         BAND 2: LIVE DIFF PLAYGROUND
+         =================================================================== -->
+    <section class="band" id="diff">
+      <aside class="rail">
+        <div class="kicker">Diff Gate</div>
+        <h2>The diff is the product.</h2>
+        <p>
+          Paste a legacy file. The pipeline runs four lawful stages and returns the payload it was
+          given. The delta is measured in bytes because the auditors do not accept assertions.
+        </p>
+      </aside>
+
+      <div class="body">
+        <div class="diff-grid">
+          <div class="pane">
+            <div class="pane-head">
+              <span class="file"><span class="tag blood">.blood</span>&nbsp; legacy.blood</span>
+              <span class="bytes" id="inBytes">0 bytes</span>
+            </div>
+            <textarea id="diffInput" spellcheck="false" aria-label="Legacy Blood source">blood module ledger
+
+fn circulate(artery: ledger, pulse: u32) -> ledger {
+    let mut vein = artery.open(transport::primary);
+    for beat in 0..pulse {
+        let entry = vein.bleed();
+        cadence::heartbeat(entry, beat);
+    }
+    vein.seal()
+}
+</textarea>
+          </div>
+
+          <div class="pane">
+            <div class="pane-head">
+              <span class="file"><span class="tag synergy">.synergy</span>&nbsp; aligned.synergy</span>
+              <span class="bytes" id="outBytes">awaiting governance</span>
+            </div>
+            <pre id="diffOutput">// Run synergy-anything diff to align this payload.</pre>
+          </div>
+        </div>
+
+        <div class="run-bar">
+          <button type="button" class="button" id="runDiff">Run synergy-anything diff</button>
+          <button type="button" class="button ghost" id="resetDiff">Reset sample</button>
+        </div>
+
+        <ol class="steps" id="diffSteps" aria-live="polite">
+          <li data-step="0"><span class="step-dot" aria-hidden="true"></span>YonedaLens::embed</li>
+          <li data-step="1"><span class="step-dot" aria-hidden="true"></span>FreeMonad::lift</li>
+          <li data-step="2"><span class="step-dot" aria-hidden="true"></span>Hylomorphism::refold</li>
+          <li data-step="3"><span class="step-dot" aria-hidden="true"></span>NamingCommittee::sign_off</li>
+        </ol>
+
+        <p class="delta" id="diffDelta">
+          <span>delta: <strong>0.00%</strong></span>
+          <span class="ok">100% aligned</span>
+          <span>compose(join, fmap(pure))(ast) ≡ ast</span>
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer>
