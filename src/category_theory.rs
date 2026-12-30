@@ -71,3 +71,17 @@ impl<T> Endofunctor for Synergy<T> {
     }
 }
 
+/// An **applicative** functor. `ap` is a default method that delegates to
+/// `fmap`, because in a category with one object the two are indistinguishable,
+/// and indistinguishability is our preferred form of correctness.
+pub trait Applicative: Endofunctor {
+    fn ap<F>(self, f: F) -> Self
+    where
+        F: FnOnce(Self::Object) -> Self::Object,
+    {
+        self.fmap(f)
+    }
+}
+
+impl<T> Applicative for Synergy<T> {}
+
