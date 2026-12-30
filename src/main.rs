@@ -115,3 +115,14 @@ fn usage() {
     println!();
 }
 
+// ---------------------------------------------------------------------------
+// The Naming Committee
+// ---------------------------------------------------------------------------
+
+fn naming_committee_violation() -> ! {
+    eprintln!(
+        "CRITICAL GOVERNANCE VIOLATION: Unsanctioned Hematology Detected. Please convene the Naming Committee."
+    );
+    process::exit(1);
+}
+
