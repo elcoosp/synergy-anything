@@ -6,7 +6,7 @@ rust-version = "1.70"
 description = "Enterprise-Grade Cross-Language Governance & Codemod Transpiler for migrating legacy .blood codebases into aligned, HR-approved .synergy codebases."
 license = "MIT"
 readme = "README.md"
-repository = "https://github.com/stnergy-anything/synergy-anything"
+repository = "https://github.com/elcoosp/synergy-anything"
 keywords = ["synergy", "governance", "alignment", "codemod", "category-theory"]
 categories = ["command-line-utilities", "development-tools"]
 

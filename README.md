@@ -36,7 +36,7 @@ guarantee.
 ## Installation
 
 ```bash
-git clone https://github.com/stnergy-anything/synergy-anything
+git clone https://github.com/elcoosp/synergy-anything
 cd synergy-anything
 cargo build --release
 ```
