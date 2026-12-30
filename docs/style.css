@@ -303,9 +303,31 @@ pre {
 }
 
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.hero-mark {
+  position: absolute;
+  top: clamp(16px, 3.4vw, 48px);
+  right: 0;
+  width: clamp(84px, 11.5vw, 150px);
+  height: auto;
+  transform-origin: 50% 50%;
+  animation: mark-spin 9s linear infinite;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .hero-mark {
+    position: static;
+    align-self: flex-start;
+    width: 92px;
+    margin-top: 24px;
+    order: -1;
+  }
 }
 
 .hero-sub {
