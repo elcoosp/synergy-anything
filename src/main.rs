@@ -511,3 +511,66 @@ fn main() {
     run(cfg);
 }
 
+// ---------------------------------------------------------------------------
+// Attestations
+// ---------------------------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn naming_committee_flag_is_required() {
+        let cfg = parse_args(vec!["examples/legacy.blood".to_string()]);
+        assert!(!cfg.naming_committee_approved);
+        assert_eq!(cfg.input, Some(PathBuf::from("examples/legacy.blood")));
+    }
+
+    #[test]
+    fn flags_parse_into_configuration() {
+        let cfg = parse_args(vec![
+            "examples/legacy.blood".to_string(),
+            "--naming-committee-approved".to_string(),
+            "--dress-code=business-casual".to_string(),
+            "--zero-hematology".to_string(),
+            "--offsite-retreat".to_string(),
+        ]);
+        assert!(cfg.naming_committee_approved);
+        assert_eq!(cfg.dress_code.as_deref(), Some("business-casual"));
+        assert!(cfg.zero_hematology);
+        assert!(cfg.offsite_retreat);
+    }
+
+    #[test]
+    fn audit_detects_hematology_and_proposes_alignment() {
+        let findings = audit_hematology("let blood = vein.pulse(artery, bleed);");
+        assert_eq!(findings.len(), 5);
+        let replacements: Vec<&str> = findings.iter().map(|f| f.replacement.as_str()).collect();
+        assert!(replacements.contains(&"synergy"));
+        assert!(replacements.contains(&"pipeline"));
+        assert!(replacements.contains(&"cadence"));
+        assert!(replacements.contains(&"monetize"));
+        assert!(replacements.contains(&"workstream"));
+    }
+
+    #[test]
+    fn audit_is_word_boundary_aware() {
+        assert!(audit_hematology("let impulse = 3;").is_empty());
+        assert!(audit_hematology("let synergy = 3;").is_empty());
+        assert!(!audit_hematology("let pulse = 3;").is_empty());
+    }
+
+    #[test]
+    fn audit_reports_line_and_column() {
+        let findings = audit_hematology("let x = 1;\nlet blood = 2;\n");
+        assert_eq!(findings.len(), 1);
+        assert_eq!(findings[0].line, 2);
+        assert_eq!(findings[0].column, 5);
+    }
+
+    #[test]
+    fn audit_is_case_insensitive() {
+        assert_eq!(audit_hematology("BLOOD").len(), 1);
+        assert_eq!(audit_hematology("Blood").len(), 1);
+    }
+}
