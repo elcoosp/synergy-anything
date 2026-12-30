@@ -478,4 +478,178 @@ fn circulate(artery: ledger, pulse: u32) -> ledger {
   }
   updateInBytes();
 
+  /* -----------------------------------------------------------------------
+     5. Corporate hold music (WebAudio, synthesized)
+     ----------------------------------------------------------------------- */
+
+  const HoldMusic = (function () {
+    let ctx = null;
+    let master = null;
+    let drones = [];
+    let timer = null;
+    let chordIndex = 0;
+    let playing = false;
+
+    // A minor 7 → F major 7 → C major 7 → G major 7.
+    const CHORDS = [
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 329.63],
+      [130.81, 164.81, 196.0, 246.94],
+      [196.0, 246.94, 293.66, 369.99],
+    ];
+
+    const CHORD_DURATION = 2.4;
+    const CHORD_INTERVAL_MS = 2600;
+
+    function playChord(freqs, when, duration) {
+      freqs.forEach((freq) => {
+        [-6, 7].forEach((detune) => {
+          const osc = ctx.createOscillator();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          osc.detune.value = detune;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, when);
+          gain.gain.exponentialRampToValueAtTime(0.07, when + 0.55);
+          gain.gain.setValueAtTime(0.07, when + duration - 0.75);
+          gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 1700;
+          filter.Q.value = 0.7;
+
+          osc.connect(gain);
+          gain.connect(filter);
+          filter.connect(master);
+
+          osc.start(when);
+          osc.stop(when + duration + 0.06);
+        });
+      });
+    }
+
+    function scheduleChord() {
+      if (!ctx || !playing) return;
+      playChord(CHORDS[chordIndex % CHORDS.length], ctx.currentTime + 0.08, CHORD_DURATION);
+      chordIndex += 1;
+    }
+
+    function start() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+
+      try {
+        ctx = new AudioCtx();
+      } catch (err) {
+        return false;
+      }
+
+      master = ctx.createGain();
+      master.gain.value = 0.0001;
+
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -12;
+      limiter.ratio.value = 6;
+      master.connect(limiter);
+      limiter.connect(ctx.destination);
+
+      // Ominous sub-bass drone at 55 Hz. The same 55 as the estimated wait.
+      const specs = [
+        { freq: 55.0, type: "sawtooth", cutoff: 150, gain: 0.13 },
+        { freq: 55.6, type: "sine", cutoff: 220, gain: 0.09 },
+      ];
+
+      specs.forEach((spec) => {
+        const osc = ctx.createOscillator();
+        osc.type = spec.type;
+        osc.frequency.value = spec.freq;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = spec.cutoff;
+
+        const gain = ctx.createGain();
+        gain.gain.value = spec.gain;
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        osc.start();
+        drones.push(osc);
+      });
+
+      master.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 1.1);
+
+      chordIndex = 0;
+      scheduleChord();
+      timer = setInterval(scheduleChord, CHORD_INTERVAL_MS);
+      playing = true;
+      return true;
+    }
+
+    function stop() {
+      playing = false;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (!ctx) return;
+
+      const t = ctx.currentTime;
+      try {
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      } catch (err) {
+        /* the hold queue forgives */
+      }
+
+      const dyingCtx = ctx;
+      const dyingDrones = drones;
+      ctx = null;
+      master = null;
+      drones = [];
+
+      setTimeout(() => {
+        dyingDrones.forEach((osc) => {
+          try {
+            osc.stop();
+          } catch (err) {
+            /* already stopped */
+          }
+        });
+        try {
+          dyingCtx.close();
+        } catch (err) {
+          /* already closed */
+        }
+      }, 520);
+    }
+
+    return {
+      toggle: function () {
+        if (playing) {
+          stop();
+          return false;
+        }
+        return start();
+      },
+    };
+  })();
+
+  const holdBtn = $("#holdBtn");
+  const holdNote = $("#holdNote");
+
+  if (holdBtn) {
+    holdBtn.addEventListener("click", () => {
+      const on = HoldMusic.toggle();
+      holdBtn.setAttribute("aria-pressed", String(on));
+      holdBtn.textContent = on ? "End hold music" : "Hold music";
+      if (holdNote) {
+        holdNote.dataset.playing = on ? "true" : "false";
+      }
+    });
+  }
 })();
