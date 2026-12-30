@@ -379,3 +379,15 @@ where
     xs.into_iter().map(f).collect()
 }
 
+/// Attests the monad identity law `join . fmap pure ≡ id` on every byte of the
+/// payload.
+///
+/// This is the only line of code in the product that does anything, and it
+/// does nothing.
+pub fn assert_identity_law(source: &str) -> bool {
+    let embed: fn(Vec<u8>) -> Vec<Vec<u8>> = |xs| fmap_bytes(pure_bytes, xs);
+    let lift = compose(join_bytes, embed);
+    let folded = lift(source.as_bytes().to_vec());
+    folded == source.as_bytes()
+}
+
