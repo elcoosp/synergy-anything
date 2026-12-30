@@ -116,6 +116,63 @@ fn usage() {
 }
 
 // ---------------------------------------------------------------------------
+// Compliance Memo
+// ---------------------------------------------------------------------------
+
+fn print_dress_code_memo(code: &str) {
+    let normalised = code.trim().to_ascii_lowercase();
+    let (verdict, rationale) = match normalised.as_str() {
+        "business-casual" => (
+            "APPROVED.",
+            "Blazers encouraged. Exposed ankles are a probationary matter.",
+        ),
+        "business-formal" => (
+            "APPROVED.",
+            "A tie is mandatory even though nobody can see it.",
+        ),
+        "smart-casual" => (
+            "APPROVED.",
+            "Smart is defined by the Performance Review.",
+        ),
+        "remote" => (
+            "APPROVED.",
+            "The dress code is enforced against the camera only.",
+        ),
+        _ => (
+            "NOT APPROVED.",
+            "The requested attire has been escalated to Human Resources.",
+        ),
+    };
+
+    memo_rule('┌');
+    memo_line(&format!("HR COMPLIANCE MEMO — DRESS CODE: {}", code.to_ascii_uppercase()));
+    memo_rule('├');
+    memo_line("Effective immediately, all source files entering the Synergy");
+    memo_line("Governance Pipeline must present in the dress code above.");
+    memo_line("Bare hematological tokens are not business casual.");
+    memo_line("");
+    memo_line(&format!("VERDICT: {}", verdict));
+    memo_line(rationale);
+    memo_rule('└');
+    println!();
+}
+
+/// One line of the HR compliance memo, padded to a fixed column width so the
+/// box stays aligned regardless of how badly the employee has dressed.
+fn memo_line(text: &str) {
+    println!("  │ {:<66} │", text);
+}
+
+fn memo_rule(edge: char) {
+    let right = match edge {
+        '┌' => '┐',
+        '├' => '┤',
+        _ => '┘',
+    };
+    println!("  {}{}{}", edge, "─".repeat(68), right);
+}
+
+// ---------------------------------------------------------------------------
 // The Naming Committee
 // ---------------------------------------------------------------------------
 
@@ -155,6 +212,10 @@ fn run(cfg: Config) {
     println!("  Enterprise-Grade Cross-Language Governance & Codemod Transpiler");
     println!("  Same bytes. New letterhead.");
     println!();
+
+    if let Some(code) = cfg.dress_code.as_deref() {
+        print_dress_code_memo(code);
+    }
 
     let source = match fs::read_to_string(&input) {
         Ok(s) => s,
