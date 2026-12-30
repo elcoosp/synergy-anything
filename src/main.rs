@@ -35,6 +35,20 @@ const BANNER: &str = r#"
        |__/
 "#;
 
+/// The sanctioned vocabulary. Every hematological token has an HR-safe
+/// replacement. Using the replacement is mandatory. Using the original is a
+/// governance incident.
+const HEMATOLOGY_MAP: &[(&str, &str)] = &[
+    ("blood", "synergy"),
+    ("vein", "pipeline"),
+    ("pulse", "cadence"),
+    ("bleed", "monetize"),
+    ("artery", "workstream"),
+    ("bloodstream", "value stream"),
+    ("veins", "pipelines"),
+    ("pulses", "cadences"),
+];
+
 // ---------------------------------------------------------------------------
 // Configuration
 // ---------------------------------------------------------------------------
@@ -198,6 +212,43 @@ struct HematologyFinding {
 /// Scans `source` for forbidden hematological terminology. Matching is
 /// case-insensitive and honours word boundaries, because the Compliance team
 /// has a strong opinion about the word "pulse" inside "impulse".
+fn audit_hematology(source: &str) -> Vec<HematologyFinding> {
+    let haystack = source.to_ascii_lowercase();
+    let bytes = haystack.as_bytes();
+    let mut findings: Vec<HematologyFinding> = Vec::new();
+
+    for entry in HEMATOLOGY_MAP.iter() {
+        let term: &str = entry.0;
+        let replacement: &str = entry.1;
+
+        let mut from = 0usize;
+        while let Some(offset) = haystack[from..].find(term) {
+            let start = from + offset;
+            let end = start + term.len();
+
+            let before_ok =
+                start == 0 || !bytes[start - 1].is_ascii_alphanumeric();
+            let after_ok = end >= bytes.len() || !bytes[end].is_ascii_alphanumeric();
+
+            if before_ok && after_ok {
+                let (line, column) = line_and_column(source, start);
+                findings.push(HematologyFinding {
+                    term: term.to_string(),
+                    replacement: replacement.to_string(),
+                    line,
+                    column,
+                });
+            }
+
+            from = end.max(from + 1);
+        }
+    }
+
+    findings.sort_by(|a, b| (a.line, a.column).cmp(&(b.line, b.column)));
+    findings.dedup_by(|a, b| a.line == b.line && a.column == b.column && a.term == b.term);
+    findings
+}
+
 fn line_and_column(source: &str, byte_offset: usize) -> (usize, usize) {
     let mut line = 1usize;
     let mut column = 1usize;
