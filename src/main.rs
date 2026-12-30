@@ -35,3 +35,18 @@ const BANNER: &str = r#"
        |__/
 "#;
 
+// ---------------------------------------------------------------------------
+// Configuration
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Default)]
+struct Config {
+    input: Option<PathBuf>,
+    naming_committee_approved: bool,
+    dress_code: Option<String>,
+    zero_hematology: bool,
+    offsite_retreat: bool,
+    help: bool,
+    version: bool,
+}
+
