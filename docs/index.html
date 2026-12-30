@@ -124,6 +124,71 @@
         </li>
       </ul>
     </header>
+
+    <!-- ===================================================================
+         BAND 1: ZERO HEMATOLOGY AUDIT (live, in-browser)
+         =================================================================== -->
+    <section class="band" id="gate">
+      <aside class="rail">
+        <div class="kicker">Zero Hematology Audit</div>
+        <h2>Would you ship this port?</h2>
+        <p>
+          The audit runs <strong>live in this browser</strong>. Same rules as the CLI: every
+          hematological token in the file, comments included, is found by name, line and column.
+        </p>
+        <p>
+          The audit itself is instant. The <em>verdict</em> is not: every gate decision is held
+          for the 55-second Naming Committee sign-off queue, compressed tenfold for the web.
+        </p>
+        <p>
+          The full lexicon is below. It is not a suggestion list.
+        </p>
+      </aside>
+
+      <div class="body">
+        <ul class="feature-stats" aria-label="Why the audit is exceptional">
+          <li><strong id="bannedCount">69</strong><span>banned tokens, no heuristics</span></li>
+          <li><strong>0</strong><span>bytes sent to a server</span></li>
+          <li><strong>1:1</strong><span>parity with the CLI</span></li>
+        </ul>
+
+        <div class="card">
+          <div class="card-head">
+            <span>synergy-anything gate <span class="live-flag"><span class="live-dot" aria-hidden="true"></span>live audit</span></span>
+            <span class="meta" id="gateMeta">scanning&hellip;</span>
+          </div>
+          <div class="card-body">
+            <div class="gate-tabs" role="tablist" aria-label="Blood snippets">
+              <button type="button" class="chip" role="tab" data-case="cadence" aria-selected="true">let cadence = 60;</button>
+              <button type="button" class="chip" role="tab" data-case="pulse" aria-selected="false">let pulse = 60;</button>
+              <button type="button" class="chip" role="tab" data-case="bleed" aria-selected="false">// bleed edge cache</button>
+            </div>
+
+            <textarea class="gate-input" id="gateInput" spellcheck="false" aria-label="Source to audit">let cadence = 60;</textarea>
+
+            <div class="result" id="gateResult" data-state="pass" aria-live="polite">
+              <span class="flag" aria-hidden="true">✓</span>
+              <span id="gateText"><span class="verdict">gate: pass</span> · 0 hematological tokens · 0 bytes changed</span>
+            </div>
+
+            <ul class="findings" id="gateFindings" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <details class="lexicon">
+          <summary>
+            <span class="lex-title">The Naming Committee lexicon</span>
+            <span class="lex-meta" id="lexCount">69 terms</span>
+          </summary>
+          <ul class="lex-list" id="lexiconList"></ul>
+          <p class="lex-note">
+            Every term below is banned in code, comments, commit messages, branch names and this
+            sentence. Replacements are ratified by the Naming Committee and are available in the
+            audit widget above.
+          </p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer>
