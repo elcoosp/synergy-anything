@@ -87,3 +87,31 @@ fn parse_args<I: IntoIterator<Item = String>>(args: I) -> Config {
     cfg
 }
 
+fn usage() {
+    println!("{}", BANNER);
+    println!("  synergy-anything {}", VERSION);
+    println!("  Enterprise-Grade Cross-Language Governance & Codemod Transpiler");
+    println!();
+    println!("  USAGE:");
+    println!("      synergy-anything <input.blood> --naming-committee-approved [OPTIONS]");
+    println!();
+    println!("  REQUIRED:");
+    println!("      --naming-committee-approved   Required to execute. Convene the Naming");
+    println!("                                    Committee before running. Do not convene them");
+    println!("                                    afterwards; it is too late then.");
+    println!();
+    println!("  OPTIONS:");
+    println!("      --dress-code=<CODE>           Print an HR compliance memo before running.");
+    println!("                                    Defaults to `business-casual` when no value is given.");
+    println!("      --zero-hematology             Lint the input for hematological terminology and");
+    println!("                                    panic if any is found, with HR-safe replacements.");
+    println!("      --offsite-retreat             Simulate the 55-second stakeholder hold queue.");
+    println!("      -h, --help                    Print this document. It is aligned.");
+    println!("      -V, --version                 Print the version.");
+    println!();
+    println!("  EXAMPLE:");
+    println!("      synergy-anything examples/legacy.blood \\");
+    println!("          --naming-committee-approved --dress-code=business-casual");
+    println!();
+}
+
