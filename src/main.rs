@@ -50,3 +50,40 @@ struct Config {
     version: bool,
 }
 
+fn parse_args<I: IntoIterator<Item = String>>(args: I) -> Config {
+    let mut cfg = Config::default();
+
+    for arg in args {
+        if arg == "--naming-committee-approved" {
+            cfg.naming_committee_approved = true;
+        } else if arg == "--zero-hematology" {
+            cfg.zero_hematology = true;
+        } else if arg == "--offsite-retreat" {
+            cfg.offsite_retreat = true;
+        } else if arg == "--help" || arg == "-h" {
+            cfg.help = true;
+        } else if arg == "--version" || arg == "-V" {
+            cfg.version = true;
+        } else if let Some(value) = arg.strip_prefix("--dress-code=") {
+            cfg.dress_code = Some(value.to_string());
+        } else if arg == "--dress-code" {
+            cfg.dress_code = Some("business-casual".to_string());
+        } else if arg.starts_with('-') {
+            eprintln!(
+                "GOVERNANCE ERROR: Unrecognised flag `{}`. Please raise a ticket with the Naming Committee.",
+                arg
+            );
+            process::exit(1);
+        } else if cfg.input.is_none() {
+            cfg.input = Some(PathBuf::from(arg));
+        } else {
+            eprintln!(
+                "GOVERNANCE ERROR: Multiple inputs detected. The Governance Pipeline is single-tenant and single-input."
+            );
+            process::exit(1);
+        }
+    }
+
+    cfg
+}
+
