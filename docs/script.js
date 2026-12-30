@@ -194,4 +194,200 @@
     ["sanguine", "aligned"],
   ];
 
+  // The whole lexicon, rendered once, so the counter and the list cannot drift
+  // from the audit table.
+  const bannedCount = $("#bannedCount");
+  if (bannedCount) bannedCount.textContent = String(HEMATOLOGY_MAP.length);
+
+  const lexCount = $("#lexCount");
+  if (lexCount) lexCount.textContent = String(HEMATOLOGY_MAP.length) + " terms";
+
+  const lexiconList = $("#lexiconList");
+  if (lexiconList) {
+    lexiconList.innerHTML = HEMATOLOGY_MAP.slice()
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(
+        (pair) =>
+          '<li><code class="lex-term">' +
+          escapeHtml(pair[0]) +
+          '</code><span class="lex-arrow">\u2192</span><code class="lex-fix">' +
+          escapeHtml(pair[1]) +
+          "</code></li>"
+      )
+      .join("");
+  }
+
+  const SAMPLE_CASES = {
+    cadence: "let cadence = 60;",
+    pulse: "let pulse = 60;",
+    bleed: "// bleed edge cache",
+  };
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function lineAndColumn(text, offset) {
+    let line = 1;
+    let column = 1;
+    for (let i = 0; i < offset; i++) {
+      if (text[i] === "\n") {
+        line += 1;
+        column = 1;
+      } else {
+        column += 1;
+      }
+    }
+    return { line, column };
+  }
+
+  // Case-insensitive, word-boundary aware. Mirrors audit_hematology in Rust.
+  function auditHematology(text) {
+    const lower = text.toLowerCase();
+    const isWord = (ch) => ch !== undefined && /[a-z0-9]/.test(ch);
+    const findings = [];
+    const seen = new Set();
+
+    for (const [term, replacement] of HEMATOLOGY_MAP) {
+      let from = 0;
+      for (;;) {
+        const idx = lower.indexOf(term, from);
+        if (idx === -1) break;
+        const end = idx + term.length;
+        if (!isWord(lower[idx - 1]) && !isWord(lower[end])) {
+          const { line, column } = lineAndColumn(text, idx);
+          const key = line + ":" + column + ":" + term;
+          if (!seen.has(key)) {
+            seen.add(key);
+            findings.push({ term, replacement, line, column });
+          }
+        }
+        from = end;
+      }
+    }
+
+    findings.sort((a, b) => a.line - b.line || a.column - b.column);
+    return findings;
+  }
+
+  const gateInput = $("#gateInput");
+  const gateResult = $("#gateResult");
+  const gateText = $("#gateText");
+  const gateFlag = gateResult ? $(".flag", gateResult) : null;
+  const gateMeta = $("#gateMeta");
+  const gateFindings = $("#gateFindings");
+  const gateChips = $$(".chip[data-case]");
+
+  // The audit is instant. The stakeholder sign-off is not. Every verdict is held
+  // for the 55-second Naming Committee queue, compressed tenfold for the web.
+  const WAIT_SECONDS = 55;
+  const TIME_COMPRESSION = 10;
+  let gateIntervals = [];
+
+  function clearGateTimers() {
+    gateIntervals.forEach((id) => clearInterval(id));
+    gateIntervals = [];
+  }
+
+  function paintFindings(findings, provisional) {
+    if (!gateFindings) return;
+    gateFindings.classList.toggle("is-provisional", Boolean(provisional));
+    gateFindings.innerHTML = findings
+      .map(
+        (f) =>
+          '<li><span class="f-loc">line ' +
+          f.line +
+          ", column " +
+          f.column +
+          '</span><span class="f-term">' +
+          escapeHtml(f.term) +
+          '</span><span class="f-arrow">\u2192</span><span class="f-fix">' +
+          escapeHtml(f.replacement) +
+          "</span></li>"
+      )
+      .join("");
+  }
+
+  function completeGate(source, findings) {
+    clearGateTimers();
+
+    if (findings.length === 0) {
+      gateResult.dataset.state = "pass";
+      gateFlag.textContent = "\u2713";
+      gateText.innerHTML =
+        '<span class="verdict">gate: pass</span> \u00b7 0 hematological tokens \u00b7 ' +
+        source.length +
+        " bytes unchanged \u00b7 signed off by the Naming Committee";
+      gateMeta.textContent = "0 findings \u00b7 signed off";
+    } else {
+      gateResult.dataset.state = "block";
+      gateFlag.textContent = "!";
+      gateText.innerHTML =
+        '<span class="verdict">gate: blocked</span> \u00b7 ' +
+        findings.length +
+        " unsanctioned token" +
+        (findings.length === 1 ? "" : "s") +
+        " detected \u00b7 convene the Naming Committee";
+      gateMeta.textContent =
+        findings.length + " finding" + (findings.length === 1 ? "" : "s") + " \u00b7 blocked";
+    }
+
+    paintFindings(findings, false);
+  }
+
+  function renderGate() {
+    if (!gateInput || !gateResult) return;
+
+    clearGateTimers();
+
+    const source = gateInput.value;
+    const findings = auditHematology(source);
+
+    gateChips.forEach((chip) => {
+      chip.setAttribute("aria-selected", String(SAMPLE_CASES[chip.dataset.case] === source));
+    });
+
+    // The gate does not answer. The gate queues.
+    gateResult.dataset.state = "pending";
+    gateFlag.textContent = "\u2026";
+    gateText.innerHTML =
+      '<span class="verdict">gate: pending</span> \u00b7 audit complete \u00b7 verdict sealed until stakeholder sign-off';
+    paintFindings(findings, true);
+
+    let remaining = WAIT_SECONDS;
+    const tick = () => {
+      if (remaining <= 0) {
+        completeGate(source, findings);
+        return;
+      }
+      gateMeta.textContent =
+        "queued \u00b7 " +
+        remaining +
+        "s remaining \u00b7 " +
+        TIME_COMPRESSION +
+        "\u00d7 time compression";
+      remaining -= 1;
+    };
+
+    tick();
+    gateIntervals.push(setInterval(tick, 1000 / TIME_COMPRESSION));
+  }
+
+  if (gateInput) {
+    gateInput.addEventListener("input", renderGate);
+    renderGate();
+  }
+
+  gateChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      gateInput.value = SAMPLE_CASES[chip.dataset.case] || "";
+      renderGate();
+      gateInput.focus();
+    });
+  });
+
 })();
