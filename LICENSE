@@ -1,0 +1,75 @@
+# The Synergy Anything License
+
+**Zero-Hematology Public License, Version 1.0**
+
+Copyright (c) 2026 the Synergy Governance Council. All rights aligned.
+
+---
+
+## Preamble
+
+Every open-source license is a meeting. This one is also a meeting.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software (the **Aligned Artefact**), to deal in the Aligned Artefact
+without restriction — including without limitation the rights to align, re-align,
+ring-fence, socialise, ladder up, productise, monetise and otherwise circulate
+the Aligned Artefact, and to permit persons to whom the Aligned Artefact is
+furnished to do the same — subject to the following conditions, which are
+non-negotiable, which is to say negotiable.
+
+## The Zero-Hematology Condition
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Aligned Artefact.
+
+You may not, under any circumstances, refer to the Aligned Artefact, its
+derivatives, its dependencies, its dependency graph, its release notes, its
+issue tracker, its slack channel or its on-call rota using any of the 69 terms
+listed in `HEMATOLOGY_MAP` in `src/main.rs`. The Naming Committee is watching.
+The Naming Committee is always watching. The Naming Committee is on hold, but
+the Naming Committee is watching.
+
+## The Identity Condition
+
+The Aligned Artefact is, by construction, a lawful identity function. Any
+redistribution of the Aligned Artefact is therefore a redistribution of itself,
+and any derivative work that changes a single byte is not a derivative work but
+a governance incident. You may submit the incident. The incident will be
+scheduled. The incident will be discussed for 45 minutes.
+
+## The Naming Committee Condition
+
+You may not call the Aligned Artefact by any name other than **Synergy
+Anything**, **Synergy**, or, when the stakeholder map is under review,
+*that thing we agreed to call the pipeline in the Q4 offsite*. Improvisation in
+naming is permitted only in writing and only after the Legal Dry-Run, which is
+scheduled.
+
+## Warranty, or the Absence Thereof
+
+THE ALIGNED ARTEFACT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, VALUE-ADD ALIGNMENT, CROSS-FUNCTIONAL SYNERGY
+OR NONDISCLOSURE. IN NO EVENT SHALL THE AUTHORS, THE COPYRIGHT HOLDERS, THE
+STAKEHOLDERS OR THE NAMING COMMITTEE BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE ALIGNED ARTEFACT OR THE USE OR OTHER DEALINGS
+IN THE ALIGNED ARTEFACT — INCLUDING, WITHOUT LIMITATION, ANY LOSS OF
+STAKEHOLDER ALIGNMENT, ANY UNEXPECTED ZERO-BYTE DELTA, ANY MEETING CONVENED
+WHILE THE HOLD MUSIC IS STILL PLAYING, OR ANY FINDING RAISED BY THE NAMING
+COMMITTEE AGAINST YOUR OWN COMMIT MESSAGE.
+
+## The Fine Print
+
+Where this document conflicts with the canonical MIT License, the canonical MIT
+License wins, and this document is asked to reframe its concerns as an
+opportunity.
+
+The Aligned Artefact contains zero hematology. It always did. That was the
+whole point.
+
+---
+
+*Synergy Anything: a white-label codemod tool for Blood. Same bytes. Different
+dress code.*
