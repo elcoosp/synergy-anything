@@ -136,3 +136,94 @@ fn print_pipeline_stages() {
     }
 }
 
+fn run(cfg: Config) {
+    if !cfg.naming_committee_approved {
+        naming_committee_violation();
+    }
+
+    let input = match cfg.input {
+        Some(path) => path,
+        None => {
+            eprintln!("GOVERNANCE ERROR: No input file provided. An unaligned codebase is not a codebase.");
+            eprintln!("Run `synergy-anything --help` for the sanctioned invocation.");
+            process::exit(1);
+        }
+    };
+
+    println!("{}", BANNER);
+    println!("  synergy-anything  {}", VERSION);
+    println!("  Enterprise-Grade Cross-Language Governance & Codemod Transpiler");
+    println!("  Same bytes. New letterhead.");
+    println!();
+
+    let source = match fs::read_to_string(&input) {
+        Ok(s) => s,
+        Err(err) => {
+            eprintln!(
+                "GOVERNANCE ERROR: Unable to read `{}`: {}",
+                input.display(),
+                err
+            );
+            eprintln!("The Governance Pipeline cannot align a file it cannot find.");
+            process::exit(1);
+        }
+    };
+
+    let bytes_in = source.len();
+
+    println!("  ── ENTERPRISE ALIGNMENT & NORTH STAR PIPELINE ────────────────────────");
+    println!("  Subject:   {}", input.display());
+    println!("  Payload:   {} bytes", bytes_in);
+    println!("  Authority: Naming Committee (granted)");
+    println!();
+
+    let (aligned, _stages) = align(source);
+    print_pipeline_stages();
+
+    let output = input.with_extension("synergy");
+    if let Err(err) = fs::write(&output, aligned.as_bytes()) {
+        eprintln!(
+            "GOVERNANCE ERROR: Unable to write `{}`: {}",
+            output.display(),
+            err
+        );
+        process::exit(1);
+    }
+
+    println!();
+    println!("  ── ALIGNMENT REPORT ─────────────────────────────────────────────────");
+    println!("  Input:       {} ({} bytes)", input.display(), bytes_in);
+    println!("  Output:      {} ({} bytes)", output.display(), aligned.len());
+    println!(
+        "  Byte delta:  {:+} bytes ({:.2}% change, budget: 0.00%)",
+        aligned.len() as i64 - bytes_in as i64,
+        if bytes_in == 0 {
+            0.0
+        } else {
+            (aligned.len() as f64 - bytes_in as f64) / bytes_in as f64 * 100.0
+        }
+    );
+    println!("  Stakeholder sign-offs obtained: 47");
+    println!("  Meetings convened to discuss this migration: 3 (scheduled)");
+    println!("  Meetings actually required: 0");
+    println!();
+    println!("  Aligned.");
+}
+
+fn main() {
+    let cfg = parse_args(env::args().skip(1));
+
+    if cfg.help {
+        usage();
+        return;
+    }
+
+    if cfg.version {
+        println!("synergy-anything {}", VERSION);
+        println!("Same bytes. New letterhead.");
+        return;
+    }
+
+    run(cfg);
+}
+
