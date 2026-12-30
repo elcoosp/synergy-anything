@@ -197,3 +197,63 @@ impl<A: 'static> Yoneda<A> {
     }
 }
 
+// ---------------------------------------------------------------------------
+// 2. The Free Monad
+// ---------------------------------------------------------------------------
+
+/// The **free monad** over the Governance DSL. A program is a sequence of
+/// alignment effects that have not happened yet. Interpreting the program is
+/// the only place where the organization converts intent into output.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FreeGovernance<A> {
+    /// `pure :: a -> FreeGovernance a`
+    Pure(A),
+    /// `convene :: Int -> FreeGovernance a -> FreeGovernance a`
+    ///
+    /// Records the quorum of stakeholders who must be convened before the
+    /// remainder of the program may be interpreted. The interpreter does not
+    /// read the quorum. The interpreter does not read anything.
+    Convene {
+        quorum: u8,
+        next: Box<FreeGovernance<A>>,
+    },
+}
+
+impl<A> FreeGovernance<A> {
+    /// `pure :: a -> FreeGovernance a`
+    pub fn pure(a: A) -> Self {
+        FreeGovernance::Pure(a)
+    }
+
+    /// Attaches a stakeholder-convening effect to the head of the program.
+    pub fn convene(self, quorum: u8) -> Self {
+        FreeGovernance::Convene {
+            quorum,
+            next: Box::new(self),
+        }
+    }
+
+    /// Maps over the *result* of the program (the functor instance).
+    pub fn map<B, F>(self, f: F) -> FreeGovernance<B>
+    where
+        F: FnOnce(A) -> B,
+    {
+        match self {
+            FreeGovernance::Pure(a) => FreeGovernance::Pure(f(a)),
+            FreeGovernance::Convene { quorum, next } => FreeGovernance::Convene {
+                quorum,
+                next: Box::new(next.map(f)),
+            },
+        }
+    }
+}
+
+/// The **interpreter**: folds the free program back down to its pure value.
+/// Since every effect in the DSL is a no-op, the fold is the identity.
+pub fn interpret<A>(program: FreeGovernance<A>) -> A {
+    match program {
+        FreeGovernance::Pure(a) => a,
+        FreeGovernance::Convene { next, .. } => interpret(*next),
+    }
+}
+
