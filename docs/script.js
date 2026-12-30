@@ -85,9 +85,6 @@
     pill.addEventListener("mouseenter", show);
     pill.addEventListener("click", show);
     pill.addEventListener("focus", show);
-    if (!pill.hasAttribute("title")) {
-      pill.setAttribute("title", pill.dataset.declined || "");
-    }
   });
 
   const langs = $(".langs");
