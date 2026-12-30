@@ -257,3 +257,38 @@ pub fn interpret<A>(program: FreeGovernance<A>) -> A {
     }
 }
 
+// ---------------------------------------------------------------------------
+// 3. The Hylomorphism
+// ---------------------------------------------------------------------------
+
+/// A **hylomorphism**: an anamorphism (unfold) followed by a catamorphism
+/// (fold).
+///
+/// We unfold the aligned source into its coalgebraic character list, then fold
+/// the character list back into the aligned source. The result is provably the
+/// input. The runtime cost is provably not zero.
+pub fn hylomorphism(source: Synergy<String>) -> Synergy<String> {
+    /// `ana :: String -> List<Char>`
+    ///
+    /// Coalgebra `c => if null c then Nil else Cons (head c) (tail c)`.
+    fn ana(s: &str) -> Vec<char> {
+        let mut out = Vec::with_capacity(s.chars().count());
+        out.extend(s.chars());
+        out
+    }
+
+    /// `cata :: List<Char> -> String`
+    ///
+    /// Algebra `(c, acc) => c : acc`.
+    fn cata(chars: Vec<char>) -> String {
+        let mut out = String::with_capacity(chars.len());
+        for c in chars {
+            out.push(c);
+        }
+        out
+    }
+
+    let unfolded = ana(&source.value);
+    Synergy::pure(cata(unfolded))
+}
+
