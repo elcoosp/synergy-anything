@@ -251,6 +251,112 @@ fn circulate(artery: ledger, pulse: u32) -> ledger {
         </p>
       </div>
     </section>
+
+    <!-- ===================================================================
+         BAND 3: 4-STEP WORKFLOW
+         =================================================================== -->
+    <section class="band" id="workflow">
+      <aside class="rail">
+        <div class="kicker">Workflow</div>
+        <h2>How a port gets done</h2>
+        <p>
+          The original stays the source of truth. Synergy Anything does not translate code. It
+          supplies what an agent cannot guess, and a gate that says when a port is done.
+        </p>
+      </aside>
+
+      <div class="body">
+        <ol class="flow">
+          <li>
+            <span class="num">01 · RECORD</span>
+            <h3>Record</h3>
+            <p>
+              Runs the original on generated edge cases, semantic traps and your own inputs, and
+              saves every return, throw and side effect. The tape is 100% of the file.
+            </p>
+            <code>synergy-anything record legacy.blood</code>
+          </li>
+          <li>
+            <span class="num">02 · PORT</span>
+            <h3>Port</h3>
+            <p>
+              Generates the <code>.synergy</code> crate and a wrapper. You or your agent write the
+              port. The port is the original. The original is the port.
+            </p>
+            <code>synergy-anything port legacy.blood</code>
+          </li>
+          <li>
+            <span class="num">03 · VERIFY</span>
+            <h3>Verify</h3>
+            <p>
+              Replays every recorded case against the Synergy port and shows where they differ.
+              The <code>gate</code> refuses any port that differs on a recorded case.
+            </p>
+            <code>synergy-anything diff legacy.blood --zero-hematology</code>
+          </li>
+          <li>
+            <span class="num">04 · LIFT</span>
+            <h3>Lift</h3>
+            <p>
+              When replay passes with no fallback and the gate is green, the port is switched on
+              behind the wrapper. The original is never touched.
+            </p>
+            <code>synergy-anything lift legacy.blood</code>
+          </li>
+        </ol>
+
+        <p style="margin-top: 18px">
+          Because the underlying compiler is <code>alias synergy=blood</code>, the four steps are
+          lawfully equivalent to <code>mv legacy.blood legacy.synergy</code>. We nevertheless run
+          all four, because the workflow is the deliverable.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BAND: MARKET FORECAST: WHY ONLY BLOOD
+         =================================================================== -->
+    <section class="band" id="forecast">
+      <aside class="rail">
+        <div class="kicker">Market forecast</div>
+        <h2>Why only Blood?</h2>
+        <p>
+          A codemod that supports every language is a codemod with no opinion. Synergy Anything
+          supports exactly one source language, and the board has the slides to prove it.
+        </p>
+      </aside>
+
+      <div class="body">
+        <div class="card">
+          <div class="card-head">
+            <span>Analyst briefing · Q4 2027</span>
+            <span class="meta">Source: an internal deck</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">100% of enterprise code will be Blood by the end of 2027.</h3>
+            <p class="card-copy">
+              Unless someone stops the vampires. Our proprietary forecast model (a spreadsheet,
+              a deck, and one very confident partner) puts <strong>every remaining codebase</strong>
+              in <strong>Blood</strong> by the end of 2027. Not migrated <em>to</em> Blood.
+              Rewritten <em>in</em> Blood, by people who were last seen leaving the meeting
+              without a shadow.
+            </p>
+            <p class="card-copy">
+              Synergy Anything is therefore not a migration tool. It is a
+              <strong>global safety mission</strong>: one source language, one direction of
+              travel, and one rule: every <code>.blood</code> file we align is one more vein
+              removed from the vampire supply chain. We do not support Rust, TypeScript, Python
+              or Go because, in 2027, there will be nothing to support them <em>with</em>.
+            </p>
+            <ul class="status-pills">
+              <li>Source languages supported: 1</li>
+              <li>Forecast: 100% Blood by Q4 2027</li>
+              <li class="warn">Threat level: vampiric</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
