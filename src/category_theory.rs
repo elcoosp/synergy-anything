@@ -85,3 +85,24 @@ pub trait Applicative: Endofunctor {
 
 impl<T> Applicative for Synergy<T> {}
 
+/// A **monad**. `join :: m (m a) -> m a` collapses one layer of aligned
+/// context. Since `Synergy<T>` does not nest, `join` is the identity function.
+///
+/// Again: the most robust possible implementation.
+pub trait Monad: Applicative {
+    /// `join :: m (m a) -> m a`
+    fn join(self) -> Self {
+        self
+    }
+
+    /// `bind :: m a -> (a -> m a) -> m a`
+    fn bind<F>(self, f: F) -> Self
+    where
+        F: FnOnce(Self::Object) -> Self,
+    {
+        f(self.into_object())
+    }
+}
+
+impl<T> Monad for Synergy<T> {}
+
