@@ -184,6 +184,38 @@ fn naming_committee_violation() -> ! {
 }
 
 // ---------------------------------------------------------------------------
+// Zero Hematology Linter
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct HematologyFinding {
+    term: String,
+    replacement: String,
+    line: usize,
+    column: usize,
+}
+
+/// Scans `source` for forbidden hematological terminology. Matching is
+/// case-insensitive and honours word boundaries, because the Compliance team
+/// has a strong opinion about the word "pulse" inside "impulse".
+fn line_and_column(source: &str, byte_offset: usize) -> (usize, usize) {
+    let mut line = 1usize;
+    let mut column = 1usize;
+    for (idx, ch) in source.char_indices() {
+        if idx >= byte_offset {
+            break;
+        }
+        if ch == '\n' {
+            line += 1;
+            column = 1;
+        } else {
+            column += 1;
+        }
+    }
+    (line, column)
+}
+
+// ---------------------------------------------------------------------------
 // The Pipeline
 // ---------------------------------------------------------------------------
 
