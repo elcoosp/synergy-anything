@@ -1,0 +1,93 @@
+/* =========================================================================
+   Synergy Anything · Enterprise Edition
+   Stylesheet cloned from synergy-lang.org.
+   Same palette. Different dress code.
+   ========================================================================= */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("./fonts/openmono-kinky-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f9fbfa;
+  --sheet: #fcfdfc;
+  --panel: #f2f7f8;
+  --fine: #dce8eb;
+  --hairline: #d5e3e5;
+  --line: #c4d4da;
+  --rule: #879faf;
+  --navy: #133653;
+  --slate: #445e72;
+  --muted: #556e80;
+  --ink-3: #6b8495;
+  --marine: #007674;
+  --marine-deep: #006e6c;
+  --red: #ed1b39;
+  --green: #0e7c4a;
+
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --text: "OpenMono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --lift: 0 1px 3px rgba(23, 67, 99, 0.03), 0 7px 20px rgba(23, 67, 99, 0.03);
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 32px;
+  --s4: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #cdeae7;
+  color: var(--navy);
+}
+
+a {
+  color: var(--marine);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--marine-deep);
+}
+
+code,
+pre {
+  font-family: var(--text);
+}
+
