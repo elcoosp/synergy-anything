@@ -504,11 +504,16 @@ h1 em {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0;
+  margin: 0 0 16px;
   padding: 0;
   list-style: none;
   font-family: var(--sans);
   font-size: 12.5px;
+}
+
+.maintenance .m-count {
+  color: var(--marine-deep);
+  font-weight: 650;
 }
 
 .langs .langs-label {
