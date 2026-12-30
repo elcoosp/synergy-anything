@@ -460,3 +460,22 @@ pub fn align(source: String) -> (String, Vec<&'static str>) {
 // 7. Attestations
 // ---------------------------------------------------------------------------
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn monad_identity_law_holds_for_arbitrary_payloads() {
+        assert!(assert_identity_law(""));
+        assert!(assert_identity_law("margins up"));
+        assert!(assert_identity_law("fn main() { println!(\"Aligned.\"); }\n"));
+        assert!(assert_identity_law("non-ascii payload: \u{2713} \u{00e9} \u{1f4c8}"));
+    }
+
+    #[test]
+    fn pipeline_returns_the_exact_bytes() {
+        let payload = "let x = 1; // legacy hematology\n".to_string();
+        let (aligned, stages) = align(payload.clone());
+        assert_eq!(aligned, payload);
+        assert_eq!(stages.len(), 7);
+    }
