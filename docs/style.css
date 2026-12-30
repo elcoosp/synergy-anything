@@ -1090,6 +1090,110 @@ h1 em {
   font-weight: 600;
 }
 
+/* --- lexicon ------------------------------------------------------------ */
+
+.lexicon {
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--sheet);
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+
+.lexicon summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s ease;
+}
+
+.lexicon summary::-webkit-details-marker {
+  display: none;
+}
+
+.lexicon summary:hover {
+  background: var(--panel);
+}
+
+.lexicon[open] summary {
+  border-bottom-color: var(--hairline);
+  background: var(--panel);
+}
+
+.lex-title {
+  color: var(--navy);
+  font: 620 14px/1.4 var(--sans);
+  letter-spacing: -0.015em;
+}
+
+.lex-title:before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--marine);
+  transition: transform 0.15s ease;
+}
+
+.lexicon[open] .lex-title:before {
+  transform: rotate(90deg);
+}
+
+.lex-meta {
+  color: var(--muted);
+  font: 500 11.5px/1.4 var(--mono, var(--sans));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lex-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2px 18px;
+  margin: 0;
+  padding: 14px 18px;
+  list-style: none;
+  font: 400 12px/1.7 var(--text);
+}
+
+.lex-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--fine);
+}
+
+.lex-term {
+  color: var(--red);
+  background: #fff1f3;
+  padding: 0 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.lex-arrow {
+  color: var(--rule);
+  font-size: 11px;
+}
+
+.lex-fix {
+  color: var(--marine-deep);
+  white-space: nowrap;
+}
+
+.lex-note {
+  margin: 0;
+  padding: 0 18px 16px;
+  color: var(--muted);
+  font: 420 12.5px/1.6 var(--sans);
+}
+
 .findings.is-provisional {
   opacity: 0.55;
 }

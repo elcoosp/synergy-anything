@@ -38,15 +38,84 @@ const BANNER: &str = r#"
 /// The sanctioned vocabulary. Every hematological token has an HR-safe
 /// replacement. Using the replacement is mandatory. Using the original is a
 /// governance incident.
-const HEMATOLOGY_MAP: [(&str, &str); 8] = [
+const HEMATOLOGY_MAP: &[(&str, &str)] = &[
+    // Core hematology
     ("blood", "synergy"),
-    ("vein", "pipeline"),
-    ("pulse", "cadence"),
-    ("bleed", "monetize"),
-    ("artery", "workstream"),
     ("bloodstream", "value stream"),
+    ("bloodstreams", "value streams"),
+    ("bloodline", "reporting line"),
+    ("bloodlines", "reporting lines"),
+    ("bloodshed", "restructuring"),
+    ("bloodbath", "restructuring"),
+    ("bloodwork", "quarterly audit"),
+    ("bloodlust", "growth appetite"),
+    ("bloodstain", "audit finding"),
+    ("bloodstains", "audit findings"),
+    // Vasculature
+    ("vein", "pipeline"),
     ("veins", "pipelines"),
+    ("venous", "pipelined"),
+    ("vessel", "pipeline"),
+    ("vessels", "pipelines"),
+    ("artery", "workstream"),
+    ("arteries", "workstreams"),
+    ("arterial", "workstream-based"),
+    ("capillary", "microservice"),
+    ("capillaries", "microservices"),
+    ("vascular", "cross-functional"),
+    ("vasculature", "org chart"),
+    // Rhythm
+    ("pulse", "cadence"),
     ("pulses", "cadences"),
+    ("pulsing", "pacing"),
+    ("pulsating", "cadence-driven"),
+    ("pulsatile", "cadence-driven"),
+    ("heartbeat", "cadence tick"),
+    ("heartbeats", "cadence ticks"),
+    // Loss
+    ("bleed", "monetize"),
+    ("bleeds", "monetizes"),
+    ("bleeding", "monetizing"),
+    ("bled", "monetized"),
+    ("bleed-through", "leakage"),
+    // Composition
+    ("hemoglobin", "KPI"),
+    ("haemoglobin", "KPI"),
+    ("plasma", "platform"),
+    ("platelet", "stakeholder"),
+    ("platelets", "stakeholders"),
+    ("marrow", "foundation"),
+    ("heme", "core"),
+    ("hematoma", "backlog item"),
+    ("hematology", "governance vocabulary"),
+    ("haematology", "governance vocabulary"),
+    ("hematological", "governance-related"),
+    ("anemia", "underperformance"),
+    ("anaemia", "underperformance"),
+    ("anemic", "underperforming"),
+    ("hemophilia", "compliance exemption"),
+    ("haemophilia", "compliance exemption"),
+    // Blockages
+    ("clot", "blocker"),
+    ("clots", "blockers"),
+    ("clotting", "blocking"),
+    ("clotted", "blocked"),
+    ("thrombosis", "blocker"),
+    ("embolism", "blocker"),
+    // Incidents
+    ("hemorrhage", "variance"),
+    ("haemorrhage", "variance"),
+    ("hemorrhaging", "variance-generating"),
+    ("transfusion", "onboarding"),
+    ("transfusions", "onboarding"),
+    // Flow
+    ("circulation", "distribution"),
+    ("circulate", "distribute"),
+    ("circulatory", "distribution"),
+    // Palette
+    ("crimson", "brand blue"),
+    ("scarlet", "brand blue"),
+    ("gore", "governance"),
 ];
 
 // ---------------------------------------------------------------------------

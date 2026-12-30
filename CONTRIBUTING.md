@@ -38,9 +38,9 @@ The Dry-Run consists of the following steps:
 
 ## 2. Terminology Policy
 
-The following terminology is **banned** in code, comments, documentation,
-commit messages, branch names, pull request titles, and pull request
-descriptions:
+The Naming Committee lexicon — **68 terms**, ratified in full — is **banned** in
+code, comments, documentation, commit messages, branch names, pull request
+titles, and pull request descriptions:
 
 | Banned | Mandated replacement |
 | --- | --- |
@@ -49,6 +49,15 @@ descriptions:
 | `pulse` | `cadence` |
 | `bleed` | `monetize` |
 | `artery` | `workstream` |
+| `heartbeat` | `cadence tick` |
+| `hemoglobin` | `KPI` |
+| `platelets` | `stakeholders` |
+| `thrombosis` | `blocker` |
+| `transfusion` | `onboarding` |
+| `crimson` | `brand blue` |
+
+The complete list is the `HEMATOLOGY_MAP` table in [`src/main.rs`](src/main.rs),
+and every entry is rendered in the portal's Naming Committee lexicon panel.
 
 Matching is case-insensitive and word-boundary aware. `impulse` is permitted.
 `pulse` is not.

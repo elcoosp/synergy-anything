@@ -104,15 +104,98 @@
   // The same table as src/main.rs (HEMATOLOGY_MAP). Longest terms first so that
   // "bloodstream" is a single finding rather than "blood" plus a tail.
   const HEMATOLOGY_MAP = [
-    ["bloodstream", "value stream"],
-    ["pulses", "cadences"],
     ["blood", "synergy"],
-    ["veins", "pipelines"],
-    ["artery", "workstream"],
-    ["pulse", "cadence"],
-    ["bleed", "monetize"],
+    ["bloodstream", "value stream"],
+    ["bloodstreams", "value streams"],
+    ["bloodline", "reporting line"],
+    ["bloodlines", "reporting lines"],
+    ["bloodshed", "restructuring"],
+    ["bloodbath", "restructuring"],
+    ["bloodwork", "quarterly audit"],
+    ["bloodlust", "growth appetite"],
+    ["bloodstain", "audit finding"],
+    ["bloodstains", "audit findings"],
     ["vein", "pipeline"],
+    ["veins", "pipelines"],
+    ["venous", "pipelined"],
+    ["vessel", "pipeline"],
+    ["vessels", "pipelines"],
+    ["artery", "workstream"],
+    ["arteries", "workstreams"],
+    ["arterial", "workstream-based"],
+    ["capillary", "microservice"],
+    ["capillaries", "microservices"],
+    ["vascular", "cross-functional"],
+    ["vasculature", "org chart"],
+    ["pulse", "cadence"],
+    ["pulses", "cadences"],
+    ["pulsing", "pacing"],
+    ["pulsating", "cadence-driven"],
+    ["pulsatile", "cadence-driven"],
+    ["heartbeat", "cadence tick"],
+    ["heartbeats", "cadence ticks"],
+    ["bleed", "monetize"],
+    ["bleeds", "monetizes"],
+    ["bleeding", "monetizing"],
+    ["bled", "monetized"],
+    ["bleed-through", "leakage"],
+    ["hemoglobin", "KPI"],
+    ["haemoglobin", "KPI"],
+    ["plasma", "platform"],
+    ["platelet", "stakeholder"],
+    ["platelets", "stakeholders"],
+    ["marrow", "foundation"],
+    ["heme", "core"],
+    ["hematoma", "backlog item"],
+    ["hematology", "governance vocabulary"],
+    ["haematology", "governance vocabulary"],
+    ["hematological", "governance-related"],
+    ["anemia", "underperformance"],
+    ["anaemia", "underperformance"],
+    ["anemic", "underperforming"],
+    ["hemophilia", "compliance exemption"],
+    ["haemophilia", "compliance exemption"],
+    ["clot", "blocker"],
+    ["clots", "blockers"],
+    ["clotting", "blocking"],
+    ["clotted", "blocked"],
+    ["thrombosis", "blocker"],
+    ["embolism", "blocker"],
+    ["hemorrhage", "variance"],
+    ["haemorrhage", "variance"],
+    ["hemorrhaging", "variance-generating"],
+    ["transfusion", "onboarding"],
+    ["transfusions", "onboarding"],
+    ["circulation", "distribution"],
+    ["circulate", "distribute"],
+    ["circulatory", "distribution"],
+    ["crimson", "brand blue"],
+    ["scarlet", "brand blue"],
+    ["gore", "governance"],
   ];
+
+  // The whole lexicon, rendered once, so the counter and the list cannot drift
+  // from the audit table.
+  const bannedCount = $("#bannedCount");
+  if (bannedCount) bannedCount.textContent = String(HEMATOLOGY_MAP.length);
+
+  const lexCount = $("#lexCount");
+  if (lexCount) lexCount.textContent = String(HEMATOLOGY_MAP.length) + " terms";
+
+  const lexiconList = $("#lexiconList");
+  if (lexiconList) {
+    lexiconList.innerHTML = HEMATOLOGY_MAP.slice()
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(
+        (pair) =>
+          '<li><code class="lex-term">' +
+          escapeHtml(pair[0]) +
+          '</code><span class="lex-arrow">\u2192</span><code class="lex-fix">' +
+          escapeHtml(pair[1]) +
+          "</code></li>"
+      )
+      .join("");
+  }
 
   const SAMPLE_CASES = {
     cadence: "let cadence = 60;",

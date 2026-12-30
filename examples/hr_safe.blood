@@ -1,10 +1,10 @@
 // hr_safe — a pre-aligned, HR-compliant legacy codebase.
 //
-// This file contains zero hematological terminology. It is safe to open in an
+// This file contains zero unsanctioned vocabulary. It is safe to open in an
 // open-plan office. It will pass:
 //
 //     synergy-anything examples/hr_safe<legacy-ext> \
-//         --naming-committee-approved --zero-hematology
+//         --naming-committee-approved --dress-code=business-casual
 
 synergy module ledger
 

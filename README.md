@@ -95,8 +95,9 @@ The aligned payload is written to `examples/legacy.synergy`.
 
 ### `--zero-hematology`
 
-The linter scans every token in the input file and flags any hematological
-terminology. The Naming Committee has ratified the following replacements:
+The linter scans every token in the input file — code and comments alike —
+against the Naming Committee lexicon: **68 ratified terms**, each with an
+HR-safe replacement. A sample:
 
 | Unaligned | HR-safe |
 | --- | --- |
@@ -105,6 +106,15 @@ terminology. The Naming Committee has ratified the following replacements:
 | `pulse` | `cadence` |
 | `bleed` | `monetize` |
 | `artery` | `workstream` |
+| `heartbeat` | `cadence tick` |
+| `hemoglobin` | `KPI` |
+| `platelets` | `stakeholders` |
+| `thrombosis` | `blocker` |
+| `transfusion` | `onboarding` |
+| `crimson` | `brand blue` |
+
+The full lexicon is the `HEMATOLOGY_MAP` table in [`src/main.rs`](src/main.rs),
+mirrored verbatim in the portal's live audit widget.
 
 Matching is case-insensitive and word-boundary aware, so `impulse` is safe and
 `pulse` is not. A clean file receives the status `ZERO HEMATOLOGY AUDIT — PASS`
