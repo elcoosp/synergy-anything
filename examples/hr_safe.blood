@@ -1,0 +1,35 @@
+// hr_safe — a pre-aligned, HR-compliant legacy codebase.
+//
+// This file contains zero hematological terminology. It is safe to open in an
+// open-plan office. It will pass:
+//
+//     synergy-anything examples/hr_safe<legacy-ext> \
+//         --naming-committee-approved --zero-hematology
+
+synergy module ledger
+
+use pipeline.alignment as workstream
+use cadence.governance as cadence
+
+// Compute the quarterly throughput of value through the ledger.
+// The metrics team calls this "the north star of the business".
+fn align(pipeline: ledger, cadence: u32) -> ledger {
+    let mut workstream = pipeline.open(workstream::primary);
+
+    // Every cadence tick monetizes one ledger entry into the shared workstream.
+    for tick in 0..cadence {
+        let entry = workstream.monetize();
+        cadence::stakeholder(entry, tick);
+    }
+
+    workstream.seal()
+}
+
+main {
+    let pipeline = ledger::seed(41_000);
+    let cadence = cadence::aligned_rate();
+
+    let workstream = align(pipeline, cadence);
+    println("aligned: {}", workstream.total());
+    synergy::flush();
+}

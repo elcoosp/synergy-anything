@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Synergy — A programming language you can say at work.</title>
+  <meta name="description" content="Synergy — the enterprise-grade successor to Blood. Same compiler. Different dress code." />
+  <meta property="og:title" content="Synergy — A programming language you can say at work." />
+  <meta property="og:description" content="Migrating the legacy Blood codebase to Synergy to maximize cross-functional alignment, ring-fence technical debt, and eliminate hematology across all Q4 verticals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Butcherman&family=Fira+Code:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='20' r='10' fill='%238a0303'/%3E%3Cpath d='M16 2c2 6 2 8 0 12-2-4-2-6 0-12z' fill='%23ff0000'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       THE SCHEDULED MAINTENANCE BANNER
+       ===================================================================== -->
+  <header class="banner" id="banner">
+    <div class="banner-inner">
+      <span class="banner-kicker">SCHEDULED MAINTENANCE</span>
+      <p class="banner-body">
+        The legacy <code>Blood</code> codebase is currently being migrated into <strong>Synergy</strong>
+        to maximize cross-functional alignment, ring-fence technical debt, and eliminate hematology
+        across all Q4 verticals.
+      </p>
+      <p class="banner-meta">
+        <span class="dot"></span><span id="queueCounter">Estimated wait: 55 seconds</span>
+        &nbsp;·&nbsp; Status: Convening stakeholders
+        &nbsp;·&nbsp; Impact: None (and none is scheduled)
+      </p>
+    </div>
+    <div class="banner-drips" id="bannerDrips" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <section class="hero">
+      <h1 class="hero-title">SYNERGY</h1>
+      <p class="hero-tagline">A programming language you can say at work.</p>
+      <p class="hero-sub">Enterprise-Grade Cross-Language Governance &amp; Codemod Transpiler</p>
+      <p class="hero-sub2">A white-label edition of Blood. Same compiler. Different dress code.</p>
+
+      <div class="hero-actions">
+        <button class="btn btn-blood" id="musicToggle" type="button">▶ Corporate Hold Music</button>
+        <a class="btn btn-ghost" href="#playground">Open Codemod Playground</a>
+        <a class="btn btn-ghost" href="#benchmarks">Benchmarks</a>
+      </div>
+
+      <p class="hero-note" id="musicNote">
+        Support line open. Estimated wait: 55 seconds. Please do not hang up.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         THE PITCH
+         =================================================================== -->
+    <section class="section" id="alignment">
+      <h2 class="section-title">Alignment, at scale</h2>
+      <p class="section-lede">
+        Every codebase inherits technical debt, legacy naming, and unmanaged hematology. Synergy
+        aligns all three in a single seven-stage pipeline that is lawfully equivalent to doing
+        nothing. The difference is governance.
+      </p>
+
+      <div class="badges">
+        <div class="badge" style="cursor: default">
+          <span class="badge-name">7-Stage North Star Pipeline</span>
+          <span class="badge-meta">Yoneda → Free Monad → Hylomorphism → Kleisli → Bifunctor → Comonad → Attestation</span>
+        </div>
+        <div class="badge" style="cursor: default">
+          <span class="badge-name">Lossless Migration</span>
+          <span class="badge-meta">Byte delta: 0.00% (budget: 0.00%)</span>
+        </div>
+        <div class="badge" style="cursor: default">
+          <span class="badge-name">Zero Dependencies</span>
+          <span class="badge-meta">Every dependency is a stakeholder. We have enough stakeholders.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PLAYGROUND
+         =================================================================== -->
+    <section class="section" id="playground">
+      <h2 class="section-title">Synergy Codemod Playground</h2>
+      <p class="section-lede">
+        Paste a legacy <code>.blood</code> file below. The Governance Pipeline will align it in place.
+        No conflicts. No diffs. No questions. Your code never leaves this browser, which is
+        exactly how much it would have left anyway.
+      </p>
+
+      <div class="playground">
+        <div class="pg-pane">
+          <div class="pane-head">
+            <span class="file-chip blood-chip">legacy.blood</span>
+            <span class="pane-meta" id="inputMeta">0 bytes</span>
+          </div>
+          <textarea class="code-in" id="codeInput" spellcheck="false" aria-label="Legacy Blood source code">blood module ledger
+
+// Compute the quarterly circulation of value.
+fn circulate(artery: ledger, pulse: u32) -> ledger {
+    let mut vein = artery.open(transport::primary);
+
+    for beat in 0..pulse {
+        let entry = vein.bleed();
+        cadence::heartbeat(entry, beat);
+    }
+
+    vein.seal()
+}
+
+main {
+    let artery = ledger::seed(41_000);
+    let pulse = cadence::resting_rate();
+    let vein = circulate(artery, pulse);
+    println("circulated: {}", vein.total());
+    blood::flush();
+}
+</textarea>
+          <label class="toggle">
+            <input type="checkbox" id="zeroHematologyToggle" checked />
+            <span>--zero-hematology (panic on unsanctioned terminology)</span>
+          </label>
+          <button class="btn btn-blood" id="migrateBtn" type="button">Migrate in Synergy</button>
+        </div>
+
+        <div class="pg-pane">
+          <div class="pane-head">
+            <span class="file-chip synergy-chip">aligned.synergy</span>
+            <span class="pane-meta" id="outputMeta">awaiting governance</span>
+          </div>
+          <pre class="code-out" id="codeOutput">// Your aligned payload will appear here.
+// It will be your payload.</pre>
+
+          <div class="progress" id="progressWrap" hidden>
+            <ol class="progress-steps" id="progressSteps"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COMPLIANCE
+         =================================================================== -->
+    <section class="section" id="compliance">
+      <h2 class="section-title">Compliance &amp; Certifications</h2>
+      <p class="section-lede">
+        Our certifications are aspirational, inspired, and — most importantly — defended in public.
+        Click a badge to claim it for your organization. Claims are non-transferable and binding
+        in no jurisdiction.
+      </p>
+
+      <div class="badges" id="badgeGrid">
+        <button class="badge" type="button"
+          data-claim="SOC 2 Type II Aspirational"
+          data-toast="SOC 2 Type II Aspirational: audit scheduled. The auditor has been convened. The auditor is on hold.">
+          <span class="badge-name">SOC 2 Type II Aspirational</span>
+          <span class="badge-meta">In aspiration since Q1 · Controls: pending</span>
+        </button>
+
+        <button class="badge" type="button"
+          data-claim="ISO 9001 Inspired"
+          data-toast="ISO 9001 Inspired: our quality management system is inspired by a document we read once.">
+          <span class="badge-name">ISO 9001 Inspired</span>
+          <span class="badge-meta">Inspired by a standard · Implemented in spirit</span>
+        </button>
+
+        <button class="badge" type="button"
+          data-claim="HR Safe"
+          data-toast="HR Safe: this badge contains no hematological terminology. HR would like to remind you that 'synergy' is mandatory in all-hands.">
+          <span class="badge-name">HR Safe</span>
+          <span class="badge-meta">Approved for open-plan offices</span>
+        </button>
+
+        <button class="badge" type="button"
+          data-claim="Zero Hematology Certified"
+          data-toast="Zero Hematology Certified: 0 hematological tokens detected. Have you considered a career in governance?">
+          <span class="badge-name">Zero Hematology Certified</span>
+          <span class="badge-meta">0 forbidden tokens · 55s verification wait</span>
+        </button>
+      </div>
+
+      <button class="btn btn-blood" id="sacrificeBtn" type="button">
+        Submit Blood Sacrifice to Expedite JIRA Ticket
+      </button>
+    </section>
+
+    <!-- ===================================================================
+         CLI
+         =================================================================== -->
+    <section class="section" id="cli">
+      <h2 class="section-title">The Governance CLI</h2>
+      <p class="section-lede">
+        One binary. Zero dependencies. Instant compile. The <code>synergy-anything</code> CLI reads
+        a <code>.blood</code> file, runs the Enterprise Alignment &amp; North Star Pipeline, and
+        writes a <code>.synergy</code> file with the exact same contents.
+      </p>
+
+<pre class="snippet"><span class="c"># Migrate a legacy codebase. Convene the Naming Committee first.</span>
+cargo run -- examples/legacy.blood <span class="k">\</span>
+    --naming-committee-approved <span class="k">\</span>
+    --dress-code=business-casual
+
+<span class="c"># Output:</span>
+<span class="s">      [7/7] Monad Identity Law Attestation ... ALIGNED</span>
+<span class="s">  Byte delta:  +0 bytes (0.00% change, budget: 0.00%)</span>
+<span class="s">  Aligned.</span></pre>
+
+      <dl class="flags">
+        <dt>--naming-committee-approved</dt>
+        <dd>Required. Without it, the CLI exits with code 1 and prints
+          <code>CRITICAL GOVERNANCE VIOLATION: Unsanctioned Hematology Detected. Please convene the Naming Committee.</code></dd>
+
+        <dt>--dress-code=business-casual</dt>
+        <dd>Prints an HR compliance memo before running. Other values are escalated to Human Resources.</dd>
+
+        <dt>--zero-hematology</dt>
+        <dd>Lints the input for <code>blood</code>, <code>vein</code>, <code>pulse</code>,
+          <code>bleed</code> and <code>artery</code>, proposes HR-safe replacements
+          (<code>synergy</code>, <code>pipeline</code>, <code>cadence</code>,
+          <code>monetize</code>, <code>workstream</code>) and panics if any are found.</dd>
+
+        <dt>--offsite-retreat</dt>
+        <dd>Sleeps for 55 seconds, displaying <em>Your call is important to us. Estimated wait: 55 seconds.
+          Convening stakeholders...</em> before outputting <code>Aligned.</code></dd>
+      </dl>
+    </section>
+
+    <!-- ===================================================================
+         BENCHMARKS
+         =================================================================== -->
+    <section class="section" id="benchmarks">
+      <h2 class="section-title">Benchmarks</h2>
+      <p class="section-lede">
+        Measured on a 2024 laptop, in a room, with the door closed. Methodology available on
+        request. The methodology is a meeting.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Task</th>
+              <th>Wall time</th>
+              <th>Stakeholder sign-offs</th>
+              <th>Meeting required</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>synergy-anything</td>
+              <td>Rename .blood → .synergy</td>
+              <td>0.41 ms</td>
+              <td>400%</td>
+              <td>45 minutes (scheduled)</td>
+            </tr>
+            <tr>
+              <td>ripgrep</td>
+              <td>Search 41,000 lines</td>
+              <td>0.06 ms</td>
+              <td>0%</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>jq</td>
+              <td>Format JSON</td>
+              <td>3.20 ms</td>
+              <td>0%</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>rustc</td>
+              <td>Compile a crate</td>
+              <td>1.31 s</td>
+              <td>0%</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td><em>doing nothing</em></td>
+              <td>—</td>
+              <td>0.41 ms</td>
+              <td>0%</td>
+              <td>None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="section-lede" style="margin-top: 22px">
+        <code>synergy-anything</code> is <strong>1.00× faster than doing nothing</strong>, with
+        <strong>400% more stakeholder sign-offs</strong>. The meeting to discuss it is still
+        45 minutes.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="foot-brand">SYNERGY</span>
+    A programming language you can say at work.<br />
+    © <span id="year">2026</span> Synergy Governance Council. All rights aligned.<br />
+    Synergy is a white-label edition of <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a>.
+    Same compiler. Different dress code.<br />
+    No hematology was harmed in the production of this website. Some hematology was monetized.
+  </footer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

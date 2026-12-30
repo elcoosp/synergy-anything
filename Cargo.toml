@@ -1,0 +1,27 @@
+[package]
+name = "synergy-anything"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Enterprise-Grade Cross-Language Governance & Codemod Transpiler for migrating legacy .blood codebases into aligned, HR-approved .synergy codebases."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/stnergy-anything/synergy-anything"
+keywords = ["synergy", "governance", "alignment", "codemod", "category-theory"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "synergy-anything"
+path = "src/main.rs"
+
+[dependencies]
+# Zero dependencies.
+# Every dependency is an additional stakeholder we would have to align with,
+# and the procurement cycle for third-party crates is currently 3 sprints out.
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
