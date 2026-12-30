@@ -292,3 +292,54 @@ pub fn hylomorphism(source: Synergy<String>) -> Synergy<String> {
     Synergy::pure(cata(unfolded))
 }
 
+// ---------------------------------------------------------------------------
+// 4. Kleisli Arrows
+// ---------------------------------------------------------------------------
+
+/// A **Kleisli arrow** `a -> m b` between aligned objects.
+///
+/// In the Synergy category, `m` is `Synergy` and both `a` and `b` are
+/// `String`, so every Kleisli arrow is a morphism in the category of aligned
+/// source files. There is exactly one such morphism, and it is the identity.
+pub struct KleisliArrow {
+    name: String,
+    f: Box<dyn Fn(Synergy<String>) -> Synergy<String>>,
+}
+
+impl KleisliArrow {
+    /// Constructs an arrow from a name (for the audit log) and a function
+    /// (for the audit log).
+    pub fn new<F>(name: impl Into<String>, f: F) -> Self
+    where
+        F: Fn(Synergy<String>) -> Synergy<String> + 'static,
+    {
+        KleisliArrow {
+            name: name.into(),
+            f: Box::new(f),
+        }
+    }
+
+    /// `id :: a -> m a`: the identity arrow in the Kleisli category.
+    pub fn identity() -> Self {
+        KleisliArrow::new("identity", |x| x)
+    }
+
+    /// Kleisli composition: `(>=>) :: (a -> m b) -> (b -> m c) -> a -> m c`.
+    pub fn and_then(self, next: KleisliArrow) -> KleisliArrow {
+        let first = self.f;
+        let name = format!("{} >=> {}", self.name, next.name);
+        let second = next.f;
+        KleisliArrow::new(name, move |x| second(first(x)))
+    }
+
+    /// Runs the arrow, producing the aligned result.
+    pub fn run(&self, x: Synergy<String>) -> Synergy<String> {
+        (self.f)(x)
+    }
+
+    /// The arrow's name, for the compliance record.
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+}
+
