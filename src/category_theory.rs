@@ -491,3 +491,25 @@ mod tests {
         let mapped = Yoneda::embed("payload".to_string()).map(identity);
         assert_eq!(mapped.lower(), "payload");
     }
+
+    #[test]
+    fn free_monad_interprets_to_its_pure_value() {
+        let program = FreeGovernance::pure(4_000_000u32)
+            .convene(3)
+            .convene(11)
+            .convene(255);
+        assert_eq!(interpret(program), 4_000_000);
+    }
+
+    #[test]
+    fn free_monad_map_preserves_the_payload() {
+        let program = FreeGovernance::pure("quarter".to_string()).convene(2);
+        let mapped = program.map(|s| s);
+        assert_eq!(interpret(mapped), "quarter");
+    }
+
+    #[test]
+    fn hylomorphism_round_trips() {
+        let source = Synergy::pure("cross-functional".to_string());
+        assert_eq!(hylomorphism(source), Synergy::pure("cross-functional".to_string()));
+    }
