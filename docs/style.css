@@ -894,6 +894,126 @@ h1 em {
   font-size: 0.94em;
 }
 
+/* --- live audit chrome -------------------------------------------------- */
+
+.feature-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-stats li {
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--sheet);
+  box-shadow: var(--lift);
+}
+
+.feature-stats strong {
+  display: block;
+  color: var(--navy);
+  font: 640 24px/1.1 var(--sans);
+  letter-spacing: -0.04em;
+}
+
+.feature-stats span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font: 460 12px/1.45 var(--sans);
+}
+
+.live-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 10px;
+  padding: 2px 9px 2px 8px;
+  border: 1px solid #bfe4e1;
+  border-radius: 999px;
+  background: #f0fbfa;
+  color: var(--marine-deep);
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: 0.1em;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--marine);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.gate-input {
+  display: block;
+  width: 100%;
+  min-height: 86px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--fine);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--navy);
+  font: 400 13px/1.65 var(--text);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gate-input:focus {
+  border-color: #bfe4e1;
+  background: var(--sheet);
+  box-shadow: 0 0 0 3px rgba(0, 152, 128, 0.1);
+}
+
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.findings li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  border: 1px solid #f5c2ca;
+  border-radius: 6px;
+  background: #fff6f7;
+  color: var(--muted);
+  font: 400 12.5px/1.5 var(--text);
+}
+
+.findings .f-loc {
+  color: var(--muted);
+}
+
+.findings .f-term {
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #ffdfe4;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.findings .f-arrow {
+  color: var(--rule);
+}
+
+.findings .f-fix {
+  color: var(--green);
+  font-weight: 600;
+}
+
 /* -------------------------------------------------------------------------
    Widget 2 — diff playground
    ------------------------------------------------------------------------- */
@@ -1379,6 +1499,10 @@ footer {
   .recognition {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .feature-stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .recognition li {

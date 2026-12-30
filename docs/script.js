@@ -95,64 +95,152 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. Widget 1 — "Would you ship this port?"
+     3. Widget 1 — the Zero Hematology Audit, live in the browser
      ----------------------------------------------------------------------- */
 
-  const GATE_CASES = {
-    cadence: {
-      html: 'let cadence = <span class="tok-n">60</span>;',
-      state: "pass",
-      flag: "\u2713",
-      text:
-        '<span class="verdict">gate: pass</span> \u00b7 0 hematological tokens \u00b7 0 bytes changed',
-    },
-    pulse: {
-      html: 'let <span class="tok-bad">pulse</span> = <span class="tok-n">60</span>;',
-      state: "block",
-      flag: "!",
-      text:
-        '<span class="verdict">gate: blocked</span> \u00b7 Unsanctioned hematology (<code>"pulse"</code> \u2192 <code>"cadence"</code>)',
-    },
-    bleed: {
-      html:
-        '<span class="tok-c">// </span><span class="tok-bad">bleed</span> edge cache',
-      state: "block",
-      flag: "!",
-      text:
-        '<span class="verdict">gate: blocked</span> \u00b7 Comment violation (<code>"bleed"</code> \u2192 <code>"monetize"</code>)',
-    },
+  // The same table as src/main.rs (HEMATOLOGY_MAP). Longest terms first so that
+  // "bloodstream" is a single finding rather than "blood" plus a tail.
+  const HEMATOLOGY_MAP = [
+    ["bloodstream", "value stream"],
+    ["pulses", "cadences"],
+    ["blood", "synergy"],
+    ["veins", "pipelines"],
+    ["artery", "workstream"],
+    ["pulse", "cadence"],
+    ["bleed", "monetize"],
+    ["vein", "pipeline"],
+  ];
+
+  const SAMPLE_CASES = {
+    cadence: "let cadence = 60;",
+    pulse: "let pulse = 60;",
+    bleed: "// bleed edge cache",
   };
 
-  const gateCode = $("#gateCode");
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function lineAndColumn(text, offset) {
+    let line = 1;
+    let column = 1;
+    for (let i = 0; i < offset; i++) {
+      if (text[i] === "\n") {
+        line += 1;
+        column = 1;
+      } else {
+        column += 1;
+      }
+    }
+    return { line, column };
+  }
+
+  // Case-insensitive, word-boundary aware. Mirrors audit_hematology in Rust.
+  function auditHematology(text) {
+    const lower = text.toLowerCase();
+    const isWord = (ch) => ch !== undefined && /[a-z0-9]/.test(ch);
+    const findings = [];
+    const seen = new Set();
+
+    for (const [term, replacement] of HEMATOLOGY_MAP) {
+      let from = 0;
+      for (;;) {
+        const idx = lower.indexOf(term, from);
+        if (idx === -1) break;
+        const end = idx + term.length;
+        if (!isWord(lower[idx - 1]) && !isWord(lower[end])) {
+          const { line, column } = lineAndColumn(text, idx);
+          const key = line + ":" + column + ":" + term;
+          if (!seen.has(key)) {
+            seen.add(key);
+            findings.push({ term, replacement, line, column });
+          }
+        }
+        from = end;
+      }
+    }
+
+    findings.sort((a, b) => a.line - b.line || a.column - b.column);
+    return findings;
+  }
+
+  const gateInput = $("#gateInput");
   const gateResult = $("#gateResult");
   const gateText = $("#gateText");
   const gateFlag = gateResult ? $(".flag", gateResult) : null;
   const gateMeta = $("#gateMeta");
+  const gateFindings = $("#gateFindings");
   const gateChips = $$(".chip[data-case]");
-  const order = ["cadence", "pulse", "bleed"];
 
-  function selectCase(key) {
-    const found = GATE_CASES[key];
-    if (!found || !gateCode) return;
+  function renderGate() {
+    if (!gateInput || !gateResult) return;
 
-    gateCode.innerHTML = found.html;
-    gateResult.dataset.state = found.state;
-    gateText.innerHTML = found.text;
-    gateFlag.textContent = found.flag;
-
-    const index = order.indexOf(key) + 1;
-    if (gateMeta) {
-      gateMeta.textContent =
-        index + " of 3 samples \u00b7 " + (found.state === "pass" ? "signed off" : "blocked");
-    }
+    const source = gateInput.value;
+    const findings = auditHematology(source);
 
     gateChips.forEach((chip) => {
-      chip.setAttribute("aria-selected", String(chip.dataset.case === key));
+      chip.setAttribute("aria-selected", String(SAMPLE_CASES[chip.dataset.case] === source));
     });
+
+    if (findings.length === 0) {
+      gateResult.dataset.state = "pass";
+      gateFlag.textContent = "\u2713";
+      gateText.innerHTML =
+        '<span class="verdict">gate: pass</span> \u00b7 0 hematological tokens \u00b7 ' +
+        source.length +
+        " bytes unchanged";
+      if (gateFindings) gateFindings.innerHTML = "";
+      if (gateMeta) gateMeta.textContent = "0 findings \u00b7 aligned";
+      return;
+    }
+
+    gateResult.dataset.state = "block";
+    gateFlag.textContent = "!";
+    gateText.innerHTML =
+      '<span class="verdict">gate: blocked</span> \u00b7 ' +
+      findings.length +
+      " unsanctioned token" +
+      (findings.length === 1 ? "" : "s") +
+      " detected \u00b7 convene the Naming Committee";
+
+    if (gateFindings) {
+      gateFindings.innerHTML = findings
+        .map(
+          (f) =>
+            '<li><span class="f-loc">line ' +
+            f.line +
+            ", column " +
+            f.column +
+            '</span><span class="f-term">' +
+            escapeHtml(f.term) +
+            '</span><span class="f-arrow">\u2192</span><span class="f-fix">' +
+            escapeHtml(f.replacement) +
+            "</span></li>"
+        )
+        .join("");
+    }
+
+    if (gateMeta) {
+      gateMeta.textContent =
+        findings.length + " finding" + (findings.length === 1 ? "" : "s") + " \u00b7 blocked";
+    }
+  }
+
+  if (gateInput) {
+    gateInput.addEventListener("input", renderGate);
+    renderGate();
   }
 
   gateChips.forEach((chip) => {
-    chip.addEventListener("click", () => selectCase(chip.dataset.case));
+    chip.addEventListener("click", () => {
+      gateInput.value = SAMPLE_CASES[chip.dataset.case] || "";
+      renderGate();
+      gateInput.focus();
+    });
   });
 
   /* -----------------------------------------------------------------------
