@@ -106,3 +106,25 @@ pub trait Monad: Applicative {
 
 impl<T> Monad for Synergy<T> {}
 
+/// A **comonad**. `extract :: w a -> a` and `extend :: (w a -> b) -> w a -> w b`.
+/// `duplicate` is the identity for the same reason `join` is: the context is
+/// already fully aligned, and further context would be scope creep.
+pub trait Comonad: Endofunctor {
+    fn extract(self) -> Self::Object {
+        self.into_object()
+    }
+
+    fn duplicate(self) -> Self {
+        self
+    }
+
+    fn extend<F>(self, f: F) -> Self
+    where
+        F: FnOnce(Self::Object) -> Self::Object,
+    {
+        self.fmap(f)
+    }
+}
+
+impl<T> Comonad for Synergy<T> {}
+
