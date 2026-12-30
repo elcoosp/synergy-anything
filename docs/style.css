@@ -524,9 +524,7 @@ h1 em {
 }
 
 .pill {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
+  display: inline-block;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--hairline);
@@ -534,6 +532,12 @@ h1 em {
   color: var(--muted);
   font: 500 12.5px/1.2 var(--sans);
   cursor: default;
+  vertical-align: middle;
+}
+
+.pill code {
+  margin-left: 4px;
+  margin-right: 2px;
 }
 
 .pill.on {
@@ -572,12 +576,14 @@ h1 em {
 
 .pill.pending:before {
   content: "";
+  display: inline-block;
   width: 6px;
   height: 6px;
+  margin-right: 8px;
   border-radius: 50%;
   background: #c98a12;
   box-shadow: 0 0 0 3px rgba(201, 138, 18, 0.14);
-  align-self: center;
+  vertical-align: middle;
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
