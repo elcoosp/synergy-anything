@@ -1,0 +1,38 @@
+// legacy.blood — a legacy, pre-alignment .blood codebase.
+//
+// WARNING: this file contains unsanctioned hematology. It is the whole point.
+// Migrate it with:
+//
+//     synergy-anything examples/legacy.blood --naming-committee-approved
+//
+// Do not run it with --zero-hematology. That is a governance incident.
+
+blood module ledger
+
+use circulation.vein as transport
+use pulse.timing as cadence
+
+// Compute the quarterly circulation of value through the ledger.
+// The metrics team calls this "the heartbeat of the business".
+fn circulate(artery: ledger, pulse: u32) -> ledger {
+    let mut vein = artery.open(transport::primary);
+
+    // Every beat of the loop bleeds one ledger entry into the shared pipeline.
+    for beat in 0..pulse {
+        let entry = vein.bleed();
+        cadence::heartbeat(entry, beat);
+    }
+
+    vein.seal()
+}
+
+// The old codebase bleeds into stdout because there is no logger yet.
+// (There is a logger. It is in a different repository. That repository is archived.)
+main {
+    let artery = ledger::seed(41_000);
+    let pulse = cadence::resting_rate();
+
+    let vein = circulate(artery, pulse);
+    println("circulated: {}", vein.total());
+    blood::flush();
+}
