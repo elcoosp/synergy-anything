@@ -562,11 +562,30 @@ h1 em {
 }
 
 .pill-note {
-  display: block;
+  display: none;
   margin-top: 10px;
-  min-height: 18px;
-  color: var(--red);
-  font: 500 12px/1.5 var(--sans);
+  padding: 10px 14px;
+  border-left: 2px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  background: var(--panel);
+  color: var(--slate);
+  font: 460 12.5px/1.55 var(--sans);
+  letter-spacing: -0.005em;
+}
+
+.pill-note:not(:empty) {
+  display: block;
+}
+
+.pill-note.is-pending {
+  border-left-color: #c98a12;
+  background: #fdf8ec;
+  color: #6f4c09;
+}
+
+.pill-note.is-declined {
+  border-left-color: var(--line);
+  color: var(--muted);
 }
 
 /* -------------------------------------------------------------------------

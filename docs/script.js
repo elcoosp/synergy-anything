@@ -77,7 +77,10 @@
 
   $$(".pill.off, .pill.pending").forEach((pill) => {
     const show = () => {
-      if (pillNote) pillNote.textContent = pill.dataset.declined || "";
+      if (!pillNote) return;
+      pillNote.textContent = pill.dataset.declined || "";
+      pillNote.className =
+        "pill-note " + (pill.classList.contains("pending") ? "is-pending" : "is-declined");
     };
     pill.addEventListener("mouseenter", show);
     pill.addEventListener("click", show);
@@ -90,7 +93,10 @@
   const langs = $(".langs");
   if (langs) {
     langs.addEventListener("mouseleave", () => {
-      if (pillNote) pillNote.textContent = "";
+      if (pillNote) {
+        pillNote.textContent = "";
+        pillNote.className = "pill-note";
+      }
     });
   }
 
