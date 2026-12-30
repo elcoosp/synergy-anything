@@ -49,6 +49,81 @@
   </div>
 
   <main class="wide">
+
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <header class="hero" id="top">
+      <img class="hero-mark" src="./synergy-mark-spin.png" alt="" width="512" height="512" aria-hidden="true" />
+      <div class="hero-sub">
+        <div class="edition">Codemod division</div>
+        <h1>Migrate your whole<br />codebase to Synergy,<br /><em>piece by piece.</em></h1>
+
+        <p class="lead">
+          Point it at a <code>.blood</code> file and seven lawful stages will confirm, in writing,
+          that nothing needs to change. The <a class="stamp" href="#diff">diff</a> is empty. The
+          lexicon is not.
+        </p>
+
+        <div class="install">
+          <div class="tabs" role="tablist" aria-label="Choose an implementation partner">
+            <button type="button" role="tab" id="tabAgent" aria-selected="true" aria-controls="cmdAgent">Delegate to agent</button>
+            <button type="button" role="tab" id="tabTerminal" aria-selected="false" aria-controls="cmdTerminal">Use terminal</button>
+          </div>
+
+          <button type="button" class="command" id="cmdAgent" role="tabpanel" aria-labelledby="tabAgent" data-copy="Install synergy-anything with cargo install --git https://github.com/elcoosp/synergy-anything. In this repository, run: synergy-anything go -- examples/legacy.blood --naming-committee-approved. Iterate on the port until synergy-anything gate passes. Do not rename, rewrite, or improve anything. The identity function is the deliverable.">
+            <span class="lines">
+              <span class="line">Install synergy-anything with <span>cargo install --git https://github.com/elcoosp/synergy-anything</span>.</span>
+              <span class="line">Run <span>synergy-anything go -- &lt;file.blood&gt; --naming-committee-approved</span>.</span>
+              <span class="line">Iterate until <span>synergy-anything gate</span> passes. It already passes.</span>
+            </span>
+            <span class="copy">Copy</span>
+          </button>
+
+          <button type="button" class="command" id="cmdTerminal" role="tabpanel" aria-labelledby="tabTerminal" data-copy="cargo install --git https://github.com/elcoosp/synergy-anything && synergy-anything diff legacy.blood --naming-committee-approved --zero-hematology" hidden>
+            <span class="lines">
+              <span class="line">cargo install --git https://github.com/elcoosp/synergy-anything &amp;&amp;</span>
+              <span class="line">synergy-anything diff legacy.blood --naming-committee-approved --zero-hematology</span>
+            </span>
+            <span class="copy">Copy</span>
+          </button>
+        </div>
+
+        <ul class="langs" aria-label="Supported source languages">
+          <li class="langs-label">Source</li>
+          <li><span class="pill on">Blood&nbsp;<code>.blood → .synergy</code></span></li>
+          <li><span class="pill off" data-declined="Rust: declined by the Naming Committee.">Rust</span></li>
+          <li><span class="pill off" data-declined="TypeScript: declined by the Naming Committee.">TypeScript</span></li>
+          <li><span class="pill off" data-declined="Python: declined by the Naming Committee.">Python</span></li>
+          <li><span class="pill off" data-declined="Go: declined by the Naming Committee.">Go</span></li>
+          <li><span class="pill pending" tabindex="0" data-declined="Unreleased javac 28 replacement (5.51× faster full builds). OOP codemod edition slated ahead of Java 28 GA, blocked until all 6,041 .blood source files pass synergy-anything governance.">bjv <code>Java 28 Toolchain</code> · Pending Governance Gate</span></li>
+        </ul>
+        <span class="pill-note" id="pillNote" aria-live="polite"></span>
+      </div>
+
+      <ul class="recognition" aria-label="Certifications, for illustrative purposes only">
+        <li title="No actual certification is implied.">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"></circle><path d="M10 16.5l4 4 8-9"></path></svg>
+          <strong>SOC 2 Type II</strong>
+          <small>In review since Q1</small>
+        </li>
+        <li title="Our quality management system is a shared folder.">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="17" rx="3"></rect><path d="M11 8V5.5h10V8M11 16h10M11 20h6"></path></svg>
+          <strong>ISO 9001</strong>
+          <small>In spirit</small>
+        </li>
+        <li title="Reviewed in principle by People Operations.">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="10" r="6"></circle><path d="M2 26c0-12 18-13 21-5M21 5q9 4 2 10m-5 10 4 4 8-10"></path></svg>
+          <strong>HR Approved</strong>
+          <small>Signed off by People Ops</small>
+        </li>
+        <li title="Verified against the AST. There is no hematology in the AST.">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 5v9c0 6-5 8.5-11 10C10 26.5 5 24 5 18V9l11-5z"></path><path d="M11 16.5l3.5 3.5L21 12"></path></svg>
+          <strong>Zero Hematology</strong>
+          <small>In the AST</small>
+        </li>
+      </ul>
+    </header>
   </main>
 
   <footer>
