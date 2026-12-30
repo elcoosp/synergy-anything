@@ -391,3 +391,25 @@ pub fn assert_identity_law(source: &str) -> bool {
     folded == source.as_bytes()
 }
 
+// ---------------------------------------------------------------------------
+// 6. The Enterprise Alignment & North Star Pipeline (7 Stages)
+// ---------------------------------------------------------------------------
+
+/// The seven stages of the Enterprise Alignment & North Star Pipeline. Each
+/// stage is lawfully equivalent to the identity function. The stadium seating
+/// is not included.
+pub const PIPELINE_STAGES: [&str; 7] = [
+    "Yoneda Embedding & Lowering",
+    "Free Monad Reification & Interpretation",
+    "Hylomorphic Normalisation",
+    "Kleisli Contravariance Sweep",
+    "Bifunctorial Symmetry Realignment",
+    "Comonadic Extract / Duplicate Audit",
+    "Monad Identity Law Attestation",
+];
+
+/// Runs the full seven-stage Enterprise Alignment & North Star Pipeline over a
+/// payload. Returns the aligned payload and the list of stages that were
+/// performed.
+///
+/// The aligned payload is the payload.
