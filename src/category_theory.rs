@@ -343,3 +343,21 @@ impl KleisliArrow {
     }
 }
 
+// ---------------------------------------------------------------------------
+// 5. The Point-Free Church of the Identity Function
+// ---------------------------------------------------------------------------
+
+/// `id :: a -> a`. Retained for regulatory reasons.
+pub fn identity<T>(x: T) -> T {
+    x
+}
+
+/// `compose :: (b -> c) -> (a -> b) -> a -> c`
+pub fn compose<A, B, C, F, G>(f: F, g: G) -> impl Fn(A) -> C
+where
+    F: Fn(B) -> C,
+    G: Fn(A) -> B,
+{
+    move |a| f(g(a))
+}
+
