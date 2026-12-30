@@ -1,0 +1,73 @@
+//! # Category Theory Kernel: Enterprise Alignment Primitives
+//!
+//! This module implements the algebraic substrate on which the Synergy
+//! Governance Pipeline is founded. It is intentionally, studiously, and
+//! defensibly over-engineered.
+//!
+//! Please do not refactor it. The abstractions have been reviewed by the
+//! Naming Committee, and the Naming Committee has reviewed them back.
+//!
+//! Every stage of the pipeline is lawfully equivalent to the identity
+//! function. This has been verified. Twice. In a meeting.
+
+#![allow(dead_code)]
+
+// ---------------------------------------------------------------------------
+// 0. The Aligned Category
+// ---------------------------------------------------------------------------
+
+/// `Synergy<T>` is the aligned category. It is an endofunctor, an applicative,
+/// a monad, a comonad, and (for all accounting purposes) a bifunctor.
+///
+/// It has one object and one morphism, which is the most governable possible
+/// category: nothing can go wrong, and nothing can go right.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Synergy<T> {
+    value: T,
+}
+
+impl<T> Synergy<T> {
+    /// `pure :: a -> m a`: inserts a value into the aligned category.
+    pub fn pure(value: T) -> Self {
+        Synergy { value }
+    }
+
+    /// The co-unitor. Also known as `extract` in a comonadic context and
+    /// "just the string" in a pragmatic context.
+    pub fn into_inner(self) -> T {
+        self.value
+    }
+}
+
+/// An **endofunctor** `F : C -> C`.
+///
+/// Our category `C` has exactly one object (`String`), so the type-changing
+/// functor law is satisfied vacuously. This is the most robust way to satisfy
+/// a law.
+pub trait Endofunctor: Sized {
+    type Object;
+
+    /// Destructures the endofunctor without applying any functorial action.
+    fn into_object(self) -> Self::Object;
+
+    /// `fmap :: (a -> a) -> F a -> F a`
+    fn fmap<F>(self, f: F) -> Self
+    where
+        F: FnOnce(Self::Object) -> Self::Object;
+}
+
+impl<T> Endofunctor for Synergy<T> {
+    type Object = T;
+
+    fn into_object(self) -> T {
+        self.value
+    }
+
+    fn fmap<F>(self, f: F) -> Self
+    where
+        F: FnOnce(T) -> T,
+    {
+        Synergy { value: f(self.value) }
+    }
+}
+
