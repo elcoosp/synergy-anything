@@ -1693,3 +1693,81 @@ footer {
   color: #c8102a;
 }
 
+/* -------------------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .rail {
+    position: static;
+  }
+
+  .recognition {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hold-note {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .wide,
+  .foot {
+    width: calc(100vw - 32px);
+  }
+
+  .mast {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    gap: 10px 18px;
+    min-height: 0;
+  }
+
+  .corner {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .hold-note {
+    font-size: 11.5px;
+  }
+
+  .diff-grid,
+  .flow,
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .recognition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .feature-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recognition li {
+    justify-content: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
