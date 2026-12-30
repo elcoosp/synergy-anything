@@ -513,3 +513,36 @@ mod tests {
         let source = Synergy::pure("cross-functional".to_string());
         assert_eq!(hylomorphism(source), Synergy::pure("cross-functional".to_string()));
     }
+
+    #[test]
+    fn kleisli_composition_of_identities_is_identity() {
+        let arrow = KleisliArrow::identity().and_then(KleisliArrow::identity());
+        let out = arrow.run(Synergy::pure("aligned".to_string()));
+        assert_eq!(out.into_inner(), "aligned");
+        assert_eq!(arrow.name(), "identity >=> identity");
+    }
+
+    #[test]
+    fn comonad_laws_preserve_the_payload() {
+        let x = Synergy::pure("dress code".to_string());
+        assert_eq!(x.clone().duplicate().extract(), x.clone().into_inner());
+        assert_eq!(x.duplicate().extract(), "dress code");
+    }
+
+    #[test]
+    fn bifunctor_projections_agree() {
+        let x = Synergy::pure("Q4 verticals".to_string());
+        let mapped = x.bimap(identity_str, identity_str);
+        assert_eq!(mapped.into_inner(), "Q4 verticals");
+    }
+
+    fn identity_str(s: &str) -> String {
+        s.to_string()
+    }
+
+    #[test]
+    fn composition_is_associative_on_the_identity_function() {
+        let f = compose(identity, identity);
+        assert_eq!(f(5u8), 5u8);
+    }
+}
