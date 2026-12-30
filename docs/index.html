@@ -397,6 +397,81 @@ fn circulate(artery: ledger, pulse: u32) -> ledger {
         </div>
       </div>
     </section>
+
+    <!-- ===================================================================
+         BAND 4: BENCHMARKS
+         =================================================================== -->
+    <section class="band" id="bench">
+      <aside class="rail">
+        <div class="kicker">Benchmarks</div>
+        <h2>Cost of alignment</h2>
+        <p>
+          Measured on a 2024 laptop, in a room, with the door closed. Methodology available on
+          request. The methodology is a meeting.
+        </p>
+      </aside>
+
+      <div class="body">
+        <div class="stats">
+          <div class="stat">
+            <span class="figure">1.00×</span>
+            <span class="caption">
+              faster than <code>cp</code> at leaving files completely unchanged.
+              <em>Sign-off is scheduled for a Thursday. Every Thursday is taken.</em>
+            </span>
+          </div>
+          <div class="stat">
+            <span class="figure">0.00%</span>
+            <span class="caption">
+              byte delta across 17,224 audited files. <em>All ties and losses remain on file.</em>
+            </span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Bytes changed</th>
+                <th>Stakeholder sign-offs</th>
+                <th>Meeting to approve</th>
+                <th>Wall clock</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td>synergy-anything</td>
+                <td class="num">0 (0.00%)</td>
+                <td class="num">47</td>
+                <td>One Thursday (scheduled)</td>
+                <td class="num">0.41 ms</td>
+              </tr>
+              <tr>
+                <td>mv *.blood *.synergy</td>
+                <td class="num">0 (0.00%)</td>
+                <td class="num">0</td>
+                <td>None</td>
+                <td class="num">0.03 ms</td>
+              </tr>
+              <tr>
+                <td>cp legacy.blood legacy.synergy</td>
+                <td class="num">0 (0.00%)</td>
+                <td class="num">0</td>
+                <td>None</td>
+                <td class="num">0.05 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 18px">
+          The alternatives are faster because they skip governance. Synergy Anything is
+          <strong>1.00× faster than <code>cp</code></strong> at leaving files completely unchanged,
+          with <strong>400% more stakeholder sign-offs</strong>.
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer>
