@@ -266,6 +266,22 @@ fn line_and_column(source: &str, byte_offset: usize) -> (usize, usize) {
     (line, column)
 }
 
+fn report_hematology(findings: &[HematologyFinding]) {
+    println!("  ZERO HEMATOLOGY AUDIT — {} finding(s) escalated.", findings.len());
+    println!("  The following tokens are not HR-safe. Replace them before the offsite.");
+    println!();
+    for f in findings {
+        println!(
+            "    line {:>3}, column {:>3}:  {:<12} →  {}",
+            f.line, f.column, f.term, f.replacement
+        );
+    }
+    println!();
+    println!("  Suggested replacements have been provided by the Naming Committee.");
+    println!("  The Naming Committee is unavailable for comment.");
+    println!();
+}
+
 // ---------------------------------------------------------------------------
 // The Pipeline
 // ---------------------------------------------------------------------------
